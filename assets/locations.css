@@ -1,0 +1,137 @@
+/* Shared full-width stages; the media, copy and calls to action stay independent. */
+.wft-home {--light-accent:#93daff;--stage-pad:clamp(62px,6.6vw,114px)}
+.wft-home.yesan {--light-accent:#80e6d6}
+.wft-home :is(.hero-adsorption,.yesan-tech-hero) {
+  position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;
+  padding:0;height:auto;max-height:none;min-height:clamp(580px,calc(95svh - var(--wft-header)),840px);
+  background:#041728;color:#fff
+}
+.wft-home .hero-adsorption::after {display:none}
+.wft-home .hero-adsorption .hero-media {inset:0;background-size:cover;background-position:center}
+.wft-home .hero-adsorption .hero-media::after{
+  background:linear-gradient(90deg,#031426ef,#051a32a8 38%,#091d3100 77%),
+             linear-gradient(0deg,#011321a8,transparent 30%)
+}
+.wft-home .hero-adsorption .hero-flow {opacity:.68}
+.wft-home .hero-adsorption .hero-content,.wft-home .yesan-tech-hero>.b-wrap {
+  width:var(--wft-width);max-width:none;height:auto;position:relative;z-index:2;
+  margin:auto;padding:var(--stage-pad) 0;box-sizing:border-box;opacity:1
+}
+.wft-home .yesan-tech-hero>.b-wrap {padding-bottom:clamp(32px,3.3vw,58px)}
+.wft-home .hero-adsorption .hero-content {padding-bottom:calc(var(--stage-pad) + 42px)}
+.wft-home .yesan-hero-copy {width:100%;max-width:none}
+.wft-home :is(.hero-kicker,.yesan-hero-copy small){
+  display:flex;align-items:center;gap:15px;font:600 clamp(12px,.97vw,15px)/1.5 A2Z,sans-serif;
+  letter-spacing:.145em;color:var(--light-accent);margin:0
+}
+.wft-home :is(.hero-kicker,.yesan-hero-copy small)::before{content:"";width:38px;height:2px;background:currentColor}
+.wft-home main :is(.hero-adsorption,.yesan-hero-copy) h1 {
+  color:#fff;max-width:none;letter-spacing:-.05em;line-height:1.18;
+  font-weight:600;font-size:clamp(46px,4.82vw,80px);
+  margin:clamp(24px,2.3vw,38px) 0;word-break:keep-all;text-wrap:initial
+}
+.wft-home main .hero-adsorption h1 em {color:#fff;background:none;font-weight:inherit}
+.wft-home:lang(en) main .hero-adsorption h1 {font-size:clamp(38px,4.36vw,74px);letter-spacing:-.03em}
+.wft-home main :is(.hero-adsorption,.yesan-hero-copy) p{
+  margin:0;max-width:min(600px,55%);color:#e0ebf4;
+  font:400 clamp(16px,1.3vw,21px)/1.8 A2Z,sans-serif;letter-spacing:-.015em;word-break:keep-all;text-wrap:pretty
+}
+.wft-home :is(.hero-adsorption .actions,.yesan-hero-actions){display:flex;gap:12px;margin:clamp(30px,3vw,52px) 0 0;align-items:stretch;flex-wrap:wrap}
+.wft-home main :is(.hero-adsorption .actions,.yesan-hero-actions) a:is(.btn,.b-button) {
+  display:inline-flex;gap:clamp(18px,2.3vw,38px);align-items:center;justify-content:space-between;
+  font-size:15px!important;font-weight:600;line-height:1.45;
+  color:#fff!important;background:#06203950;border:1px solid #ffffff90;
+  padding:14px 22px;border-radius:4px;min-height:54px;
+  transition:color .2s,background .2s,border-color .2s;box-sizing:border-box;
+}
+.wft-home main :is(.hero-adsorption .actions,.yesan-hero-actions) a:is(.btn,.b-button):first-child {color:var(--wft-ink)!important;background:#fff;border-color:white}
+.wft-home main :is(.hero-adsorption .actions,.yesan-hero-actions) a:is(.btn,.b-button):hover {
+  color:var(--wft-ink)!important;background:var(--light-accent);border-color:var(--light-accent)
+}
+.wft-home main :is(.hero-adsorption .actions,.yesan-hero-actions) a .arr{font:400 23px/1 Arial;transition:transform .25s}
+.wft-home main :is(.hero-adsorption .actions,.yesan-hero-actions) a:hover .arr{transform:translateX(4px)}
+.wft-home .hero-index,.wft-home .hero-location {
+  display:flex;align-items:center;gap:15px;position:absolute;z-index:3;
+  bottom:38px;right:calc((100% - var(--wft-width))/2);color:#e1ecf6;font-size:11px;letter-spacing:.15em
+}
+.wft-home .hero-location {left:calc((100% - var(--wft-width))/2);right:auto;font-size:13px;letter-spacing:.02em;color:#cbdded}
+.wft-home .hero-location strong {font-weight:500}
+.wft-home .hero-location::before{content:"";width:6px;height:6px;background:var(--light-accent);border-radius:50%}
+.wft-home .hero-adsorption.motion-playing :is(h1,.hero-content>p,.actions){animation-duration:.68s;animation-delay:.1s}
+.wft-home .hero-adsorption.motion-playing .actions{animation-delay:.24s}
+.wft-home .hero-adsorption.motion-playing h1 em {animation:none}
+
+/* v42's 1920 × 712 movie includes Korean type at left.
+   Maintain native proportions and only composite the plant at right. */
+.wft-home.yesan .yesan-tech-hero{background:linear-gradient(110deg,#041724,#062730 70%,#01161d)}
+.wft-home .yesan-motion-video{
+  inset:0 0 0 auto;height:100%;width:auto;min-width:0;max-width:none;aspect-ratio:1920/712;
+  object-fit:contain;object-position:right center;z-index:-1;
+  mask-image:linear-gradient(90deg,transparent 62.6%,#000 72%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 62.6%,#000 72%)
+}
+.wft-home.yesan .yesan-tech-hero::before {display:block;content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,#041825 0%,#041825c9 36%,transparent 66%),linear-gradient(0deg,#00142096,transparent 29%)}
+.wft-home.yesan .yesan-hero-track{
+  position:static;width:min(670px,62%);margin:clamp(40px,5vw,84px) 0 0;display:grid;
+  grid-template-columns:repeat(3,1fr);border:0;border-top:1px solid #ffffff45;padding:22px 0 0
+}
+.wft-home.yesan .yesan-hero-track>div {display:grid;grid-template-columns:26px 1fr;gap:6px;padding:0;border:0}
+.wft-home .yesan-hero-track>div b {font-size:13px;line-height:1.2;color:var(--light-accent);grid-row:1/3}
+.wft-home .yesan-hero-track>div span:first-of-type {color:#aacbd4;letter-spacing:.1em;font-size:11px}
+.wft-home .yesan-hero-track>div span:last-child {color:white;letter-spacing:0;font-size:16px}
+.wft-home .movie-control:not([hidden]){
+  position:absolute;right:calc((100% - var(--wft-width))/2);bottom:clamp(30px,3vw,54px);z-index:4;
+  display:grid;place-items:center;cursor:pointer;background:#031f3080;color:#fff;
+  width:46px;height:46px;padding:0;border-radius:50%;border:1px solid #ffffffa0
+}
+.wft-home .movie-control:hover {background:#fff;color:var(--wft-ink)}
+@media(max-width:1060px){
+  .wft-home .hero-adsorption .hero-media::after {background:linear-gradient(90deg,#02172dec,#041d37ad 52%,#03183315),linear-gradient(0deg,#011225b0,transparent 35%)}
+  .wft-home:lang(en) .hero-index{bottom:68px;left:calc((100% - var(--wft-width))/2);right:auto}
+  .wft-home.yesan .yesan-tech-hero::before {background:linear-gradient(90deg,#041825,#041825ed 40%,transparent 85%),linear-gradient(0deg,#011b28cf,transparent 45%)}
+  .wft-home.yesan .yesan-hero-track {width:74%}
+  .wft-home main :is(.hero-adsorption,.yesan-hero-copy) p {max-width:60%}
+}
+@media(max-width:760px){
+  .wft-home :is(.hero-adsorption,.yesan-tech-hero){min-height:0}
+  .wft-home .hero-adsorption .hero-content,.wft-home .yesan-tech-hero>.b-wrap {padding:48px 0 26px}
+  .wft-home .hero-adsorption .hero-content {padding-bottom:245px}
+  .wft-home .hero-adsorption .hero-media {background-size:cover;background-position:77% center;top:28%}
+  .wft-home .hero-adsorption .hero-media::after {background:linear-gradient(180deg,#041728 0%,#041728dc 23%,#04172822 72%,#041728bb)}
+  .wft-home .hero-location {bottom:23px;font-size:11px}
+  .wft-home .hero-index{bottom:60px;font-size:9px;left:20px;right:auto;letter-spacing:.1em}
+  .wft-home .hero-index span{width:26px}
+  .wft-home :is(.hero-kicker,.yesan-hero-copy small){font-size:10.5px;gap:10px;letter-spacing:.11em}
+  .wft-home :is(.hero-kicker,.yesan-hero-copy small)::before{width:22px}
+  .wft-home main :is(.hero-adsorption,.yesan-hero-copy) h1{font-size:clamp(29px,8.7vw,46px);line-height:1.26;margin:19px 0}
+  .wft-home main .yesan-hero-copy h1{font-size:clamp(36px,10.2vw,50px)}
+  .wft-home:lang(en) main :is(.hero-adsorption,.yesan-hero-copy) h1{font-size:clamp(22px,7.1vw,44px)}
+  .wft-home main :is(.hero-adsorption,.yesan-hero-copy) p{max-width:490px;font-size:15px;line-height:1.75}
+  .wft-home :is(.hero-adsorption .actions,.yesan-hero-actions){margin-top:25px;gap:9px;max-width:410px;flex-wrap:nowrap}
+  .wft-home main :is(.hero-adsorption .actions,.yesan-hero-actions) a:is(.btn,.b-button) {
+    flex:1;width:auto;padding:12px;min-height:48px;font-size:clamp(12px,3.5vw,15px)!important;gap:4px;
+    text-align:left;white-space:normal;word-break:keep-all
+  }
+  .wft-home main :is(.hero-adsorption .actions,.yesan-hero-actions) a .arr{font-size:19px}
+  .wft-home .yesan-motion-video{inset:auto 0 0 auto;height:clamp(410px,103vw,600px)}
+  .wft-home.yesan .yesan-tech-hero::before{
+    background:linear-gradient(0deg,#031b29 0%,#031b29e6 12%,transparent 36%,#031b29ef 58%,#031b29 75%)
+  }
+  .wft-home.yesan .yesan-hero-track{margin-top:clamp(216px,50vw,315px);padding-top:15px;width:100%;gap:8px}
+  .wft-home.yesan .yesan-hero-track>div {display:flex;flex-direction:column;gap:4px;padding:0}
+  .wft-home .yesan-hero-track>div span:first-of-type{font-size:9px;letter-spacing:.04em}
+  .wft-home .yesan-hero-track>div span:last-child{font-size:12px;word-break:keep-all}
+  .wft-home .movie-control:not([hidden]){bottom:125px;width:42px;height:42px}
+}
+@media (min-width:1061px) and (max-height:760px) {
+  .wft-home {--stage-pad:clamp(44px,8vh,60px)}
+  .wft-home.yesan .yesan-hero-track{margin-top:40px}
+  .wft-home .yesan-tech-hero>.b-wrap{padding-bottom:32px}
+}
+@media (max-width:355px) {
+  .wft-home main .hero-adsorption h1{font-size:8.3vw}
+  .wft-home :is(.hero-kicker,.yesan-hero-copy small){font-size:9px;letter-spacing:.08em}
+  .wft-home .hero-location{max-width:calc(100% - 40px);font-size:10px}
+  .wft-home .hero-index{font-size:8px;gap:8px}
+}

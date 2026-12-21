@@ -1,0 +1,104 @@
+/* The gateway keeps the two site entrances on one visual plane. */
+.wft-gateway .tech-gateway {
+  display:flex;flex-direction:column;background:#fff;color:var(--wft-ink);padding:0;
+  min-height:min(1050px,calc(100svh - var(--wft-header)));
+}
+.wft-gateway .tech-gateway-heading {
+  width:var(--wft-width);max-width:none;margin:0 auto;align-items:end;gap:4vw;
+  padding:clamp(36px,5.1vh,80px) 0 clamp(34px,5vh,72px)
+}
+.wft-gateway .tech-gateway-heading>div {flex:1}
+.wft-gateway .tech-gateway-heading small{
+  color:var(--wft-blue);font-size:clamp(11px,.86vw,14px);font-weight:600;
+  line-height:1.4;display:flex;align-items:center;gap:12px;letter-spacing:.135em;
+}
+.wft-gateway .tech-gateway-heading small i {width:32px;height:1px;background:currentColor}
+.wft-gateway .tech-gateway-heading h1{
+  margin:18px 0 0;font-size:clamp(38px,4.1vw,66px);font-weight:700;line-height:1.23;
+  letter-spacing:-.055em;text-wrap:balance;word-break:keep-all
+}
+.wft-gateway .tech-gateway-heading h1 em {color:var(--wft-blue);font-style:normal}
+.wft-gateway:lang(en) .tech-gateway-heading h1{font-size:clamp(35px,3.4vw,54px);letter-spacing:-.042em;text-wrap:initial}
+.wft-gateway:lang(en) .tech-gateway-heading h1 em {display:block}
+.wft-gateway .tech-gateway-heading p{margin:0 0 .1em;max-width:32%;font-size:clamp(15px,1.21vw,19px);line-height:1.8;color:#506175;letter-spacing:-.02em}
+.wft-gateway .tech-gateway-panels{
+  width:100%;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));flex:1;
+  margin:0;gap:2px;background:white;align-items:stretch
+}
+.wft-gateway .tech-portal{
+  min-height:clamp(388px,30vw,555px);display:flex;border-radius:0;
+  --tint:#94d6ff;--edge:max(5.5vw,calc((100vw - 1360px)/2));
+  --middle:clamp(38px,4.5vw,90px);
+  background:#04192f
+}
+.wft-gateway .tech-portal.yesan {--tint:#8cecdf;background:#041c26}
+.wft-gateway .tech-portal>img {object-position:65% center;transition:transform 1s cubic-bezier(.18,.6,.35,1)}
+.wft-gateway .tech-portal.yesan>img {object-position:59% 45%}
+.wft-gateway .tech-portal::before {
+  background:linear-gradient(90deg,#031832ce 0%,#03193657 54%,transparent 97%),linear-gradient(0deg,#001227ed,transparent 52%)
+}
+.wft-gateway .tech-portal.yesan::before {
+  background:linear-gradient(90deg,#021d29ee,#00233183 46%,#00222c0f 98%),linear-gradient(0deg,#001822fa,transparent 63%)
+}
+.wft-gateway .tech-portal-content{
+  width:100%;height:auto;min-height:0;align-items:flex-start;justify-content:center;
+  padding:clamp(44px,7vh,105px) var(--middle) clamp(30px,4.5vh,64px) var(--edge)
+}
+.wft-gateway .tech-portal.yesan .tech-portal-content{padding-left:var(--middle);padding-right:var(--edge)}
+.wft-gateway .tech-portal-content small {
+  display:flex;align-items:center;gap:13px;line-height:1.45;letter-spacing:.13em;
+  color:#fff;font-size:clamp(11px,.88vw,14px);font-weight:600
+}
+.wft-gateway .tech-portal-content small span{display:inline-flex;align-items:center;color:var(--tint);font-size:1.18em;gap:13px;letter-spacing:.04em;font-weight:600}
+.wft-gateway .tech-portal-content small span::after{content:"";width:28px;height:1px;background:var(--tint)}
+.wft-gateway .tech-portal h2{
+  color:#fff;font-size:clamp(44px,4.2vw,74px);line-height:1.2;font-weight:600;letter-spacing:-.04em;
+  margin:clamp(24px,4vh,60px) 0 15px
+}
+.wft-gateway .tech-portal p {margin:0 0 24px;color:#f3f8ff;font-size:clamp(18px,1.52vw,25px);font-weight:400;line-height:1.58;letter-spacing:-.02em}
+.wft-gateway .tech-portal-tags {color:var(--tint);font:500 clamp(10px,.8vw,13px)/1.5 A2Z,sans-serif;letter-spacing:.12em;margin:0 0 36px}
+.wft-gateway .tech-portal-go{
+  border-top:1px solid #ffffff57;padding:clamp(16px,2.8vh,38px) 0 0;font-size:clamp(15px,1.18vw,19px);
+  position:relative;line-height:1.5
+}
+.wft-gateway .tech-portal-go::before{
+  content:"";position:absolute;background:var(--tint);height:2px;left:0;right:0;top:-1px;
+  transform:scaleX(0);transform-origin:left;transition:transform .55s ease
+}
+.wft-gateway .tech-portal-go>span:last-child {
+  width:clamp(46px,4vw,66px);height:auto;aspect-ratio:1;flex:none;
+  color:#fff;background:#ffffff08;border:1px solid #ffffffb0;transition:color .25s,background .25s
+}
+.wft-gateway .tech-portal-go svg {width:50%;height:50%}
+.wft-gateway .tech-portal:is(:focus-visible,:hover) .tech-portal-go>span:last-child {background:#fff;color:var(--wft-ink)}
+.wft-gateway .tech-portal:is(:focus-visible,:hover) .tech-portal-go::before {transform:scaleX(1)}
+.wft-gateway .tech-portal:focus-visible{outline-color:white;outline-offset:-5px}
+.wft-gateway .tech-gateway-bottom {margin:0 auto;width:var(--wft-width);font-size:11px;letter-spacing:.14em;font-weight:500;padding:22px 0;align-items:center;color:#60768b}
+.wft-gateway .tech-gateway-bottom::before{content:"";background:#d8e4ec;flex:1;order:1;height:1px}
+.wft-gateway .tech-gateway-bottom span:last-child{order:2}
+@media(max-width:1040px){
+  .wft-gateway .tech-gateway-heading h1{font-size:3.95vw}
+  .wft-gateway .tech-gateway-heading p {font-size:14px;max-width:35%}
+  .wft-gateway .tech-portal {--middle:4vw}
+  .wft-gateway .tech-portal-content small {gap:9px;font-size:10px}
+}
+@media(max-width:760px) {
+  .wft-gateway .tech-gateway{min-height:auto}
+  .wft-gateway .tech-gateway-heading {display:block;padding:30px 0}
+  .wft-gateway .tech-gateway-heading small{font-size:10px;gap:9px;letter-spacing:.1em}
+  .wft-gateway .tech-gateway-heading h1 {font-size:clamp(32px,8.9vw,43px);margin-top:14px;line-height:1.21}
+  .wft-gateway .tech-gateway-heading h1 em{display:block}
+  .wft-gateway:lang(en) .tech-gateway-heading h1{font-size:clamp(26px,6.9vw,36px)}
+  .wft-gateway .tech-gateway-heading p{font-size:14px;margin:13px 0 0;max-width:none;line-height:1.65}
+  .wft-gateway .tech-gateway-panels{grid-template-columns:1fr}
+  .wft-gateway .tech-portal{min-height:clamp(260px,33svh,320px);--edge:22px;--middle:22px}
+  .wft-gateway .tech-portal-content{padding-block:26px 19px}
+  .wft-gateway .tech-portal-content small{font-size:10px;letter-spacing:.09em}
+  .wft-gateway .tech-portal h2{font-size:34px;margin:15px 0 8px}
+  .wft-gateway .tech-portal p{font-size:16px;line-height:1.45;margin-bottom:12px}
+  .wft-gateway .tech-portal-tags{margin-bottom:18px;font-size:9px}
+  .wft-gateway .tech-portal-go{padding-top:12px;font-size:14px}
+  .wft-gateway .tech-portal-go>span:last-child{width:36px}
+  .wft-gateway .tech-gateway-bottom{font-size:9px;gap:12px;letter-spacing:.07em;line-height:1.6;padding:16px 0}
+  .wft-gateway .tech-gateway-bottom span:first-child{max-width:60%}
+}

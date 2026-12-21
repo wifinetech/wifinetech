@@ -1,0 +1,464 @@
+/* Detail pages only. Keep the site's HTML, technical data, translation hooks and anchors. */
+.wft-detail main {
+  --b-ink: var(--wft-ink);
+  --b-muted: var(--wft-muted);
+  --b-line: var(--wft-line);
+  --paper: var(--wft-tint);
+  --accent: var(--wft-accent);
+  --label: #006a94;
+  --panel: #0b263e;
+  --gap: clamp(18px, 2.2vw, 34px);
+  --pad: clamp(20px, 2.15vw, 34px);
+  --ink: var(--b-ink);
+  --navy: var(--panel);
+  --blue: var(--accent);
+  --green: var(--label);
+  --muted: var(--b-muted);
+  --line: var(--b-line);
+  --soft: var(--paper);
+  --shadow: none;
+  color: var(--b-ink);
+}
+.wft-detail.yesan main { --label: #00766f; }
+.wft-detail main :is(.b-wrap,.container) { width: var(--wft-width); max-width: none; margin-inline: auto; }
+.wft-detail main :is(section,article,div,figure,li) { min-width: 0; }
+.wft-detail main :is(h1,h2,h3,p,li,summary,blockquote,figcaption,a) { overflow-wrap: anywhere; }
+.wft-detail main h3 { letter-spacing: -.025em; line-height: 1.35; }
+html[lang="zh-CN"] .wft-detail main :is(h1,h2,h3,p,li,summary,blockquote,figcaption,a,td,th) { word-break: normal; letter-spacing: .01em; }
+.wft-detail main :is(.b-area, .section) { padding-block: var(--wft-space); }
+.wft-detail main :is(.b-area,.b-product,.vd-section [id])[id] { scroll-margin-top: 10px; }
+.wft-detail main .section[id] { scroll-margin-top: 74px; }
+.wft-detail main .b-area:where(:not(.b-tint)) + .b-area:where(:not(.b-tint)),
+.wft-detail main .b-tint + .b-tint { padding-top: 0; }
+.wft-detail main .b-tint, .wft-detail main .application-domain:nth-of-type(even) { background: var(--paper); }
+.wft-detail main .b-area:has(.content-application) { padding-top: var(--wft-space); }
+.wft-detail main .b-area:has(.content-application):nth-of-type(odd) { background: #fff; }
+.wft-detail main :is(.b-heading,.vd-heading) { margin: 0 0 clamp(28px,3.3vw,52px); }
+.wft-detail main :is(.b-heading,.vd-heading) h2, .wft-detail main .title {
+  font-size: clamp(30px,3.42vw,52px); font-weight: 600; line-height: 1.32;
+  letter-spacing: -.045em; text-wrap: balance; margin: 14px 0 0;
+}
+.wft-detail main :is(.b-heading,.vd-heading) small, .wft-detail main :is(.eyebrow,.vd-kicker,.vd-lab small) {
+  color: var(--label); font-size: 12px; font-weight: 700; text-transform: uppercase;
+  line-height: 1.5; letter-spacing: .13em;
+}
+.wft-detail main .b-source-note { font-size: 14px; color: var(--b-muted); }
+.wft-detail main .b-wrap > .b-source-note:only-child { margin-bottom: 0; }
+.wft-detail main .b-wrap:has(> .b-source-note:only-child) + .b-area { padding-top: clamp(36px,4.5vw,76px); }
+
+/* A shared, wide photographic masthead with focal points chosen for each scene. */
+.wft-detail main :is(.category-hero,.b-intro) {
+  --shade: linear-gradient(90deg, #04192df7 0%, #061d34db 26%, #071c30a8 43%, #03172708 80%),
+           linear-gradient(0deg,#021124aa,transparent 35%);
+  position: relative; isolation: isolate; overflow: hidden; color: white;
+  display: flex; flex-direction: column; justify-content: center; align-items: stretch;
+  height: auto; min-height: clamp(380px,32vw,520px); padding: clamp(36px,4vw,64px) 0 72px;
+  background: #061d34;
+}
+.wft-detail main .category-hero-copy { width: var(--wft-width); max-width: none; margin: 0 auto; }
+.wft-detail main .category-hero-media img { width: 100%; object-position: 62% 51%; }
+.wft-detail main .category-products .category-hero-media img { object-position: 68% 53%; }
+.wft-detail main .category-applications .category-hero-media img { width: 78%; object-position: 55% 46%; }
+.wft-detail main .category-applications .category-hero-media {
+  mask-image: linear-gradient(90deg, transparent 22%, #000 47%);
+}
+.wft-detail main :is(.category-hero-media,.about-visual-intro)::after { background: var(--shade); }
+.wft-detail main .category-hero-word { bottom: 0; right: 5%; color: #fff1; font-size: clamp(54px,7vw,104px); }
+.wft-detail main .category-hero-foot {
+  position: static; width: var(--wft-width); display: flex; flex-wrap: wrap; gap: 5px 18px;
+  margin: clamp(26px,3vw,54px) auto -44px; padding-top: 16px;
+  border-top: 1px solid #ffffff38 !important; color: #dfebf4;
+  font-size: 10px; letter-spacing: .13em; line-height: 1.5;
+}
+.wft-detail main .category-hero-foot span { margin: 0; }
+.wft-detail main .b-intro {
+  --art: url('filters.jpg');
+  background: var(--shade), var(--art) center 48% / cover no-repeat, var(--panel);
+  padding-block: clamp(44px,5vw,84px);
+}
+.wft-detail main .b-intro:has(+ #food-filter) { --art: url('food-processor-v32.png'); }
+.wft-detail main .b-intro:has(+ .b-wrap .b-tabs) { --art: url('application-home.png'); }
+.wft-detail[data-title-en^="Industrial"] main .b-intro { --art: url('application-industry.png'); }
+.wft-detail main .b-intro.virgin-reference-hero {
+  background: var(--shade), url('company/virgin-hero-reference.webp') center / cover no-repeat, var(--panel) !important;
+}
+.wft-detail main .b-intro.about-visual-intro { background: var(--panel) !important; }
+.wft-detail main :is(.category-hero,.b-intro) .b-back {
+  display: inline-flex; align-items: center; gap: 7px; margin: 0 0 clamp(22px,2.2vw,36px);
+  line-height: 1.5; font-weight: 500; font-size: 14px; color: #d9e8f5 !important;
+}
+.wft-detail main .b-back span { color: inherit; }
+.wft-detail main .b-back:hover { text-decoration: underline; text-underline-offset: 5px; }
+.wft-detail main :is(.category-hero,.b-intro) small {
+  display: flex; gap: 14px; align-items: center; margin: 0 0 14px;
+  font: 600 12px/1.5 A2Z, sans-serif; letter-spacing: .16em; color: #95e1e2 !important;
+}
+.wft-detail main :is(.category-hero,.b-intro) small::before {
+  content: ""; width: 32px; height: 2px; background: currentColor;
+}
+.wft-detail main :is(.category-hero,.b-intro) h1 {
+  font-size: clamp(40px,4.75vw,72px); font-weight: 600; letter-spacing: -.045em; line-height: 1.16;
+  color: #fff; max-width: 18em; text-wrap: balance; margin: 0 0 18px;
+}
+.wft-detail main :is(.category-hero,.b-intro) p {
+  font-size: clamp(16px,1.35vw,20px); font-weight: 400; line-height: 1.72; text-wrap: pretty;
+  margin: 0; max-width: min(34em,55%); color: #edf5fc !important;
+}
+html[lang="en"] .wft-detail main :is(.category-hero,.b-intro) h1 { max-width: 17ch; font-size: clamp(38px,4.1vw,64px); }
+
+/* Section navigation. Keep every destination available by touch and keyboard. */
+.wft-detail main .subnav { position: sticky; top: var(--wft-header); z-index: 20; box-shadow: none; border: 0; }
+.wft-detail main :is(.b-tabs,.subnav-inner,.design-jump) {
+  display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: stretch;
+  background: #fff; color: var(--b-ink); border-bottom: 1px solid var(--b-line);
+  padding: 0; gap: 0 clamp(20px,3vw,46px); overflow: visible;
+}
+.wft-detail main .design-jump { width: var(--wft-width); margin: auto; }
+.wft-detail main .subnav-inner { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+.wft-detail main .subnav-inner a { white-space: nowrap; }
+.wft-detail main :is(.b-tabs,.subnav-inner,.design-jump) a {
+  display: flex; align-items: center; justify-content: center; flex: 1 0 auto;
+  border: 0; border-radius: 0; min-height: 66px; padding: 12px 0; gap: 10px;
+  font-size: 16px; font-weight: 600; line-height: 1.55; color: var(--b-ink);
+  transition: color .2s,box-shadow .2s;
+}
+.wft-detail main .design-jump b, .wft-detail main .design-jump a > span:last-child { color: var(--accent); margin: 0; }
+.wft-detail main :is(.b-tabs,.subnav-inner,.design-jump) a:is(:hover,:focus-visible) {
+  color: var(--accent); box-shadow: inset 0 -3px var(--accent); background: transparent;
+}
+.wft-detail main :is(.b-button,.b-contact-link,.contact-link) {
+  min-height: 50px; padding: 13px 23px; display: inline-flex; align-items: center; justify-content: center;
+  gap: 14px; border: 1px solid transparent; border-radius: 3px; font-weight: 600; font-size: 16px;
+  color: white; background: var(--accent); transition: background .2s, color .2s;
+}
+.wft-detail main :is(.b-button,.contact-link):hover { background: var(--panel); }
+.wft-detail main .b-contact {
+  padding-block: clamp(50px,5.7vw,88px); background: linear-gradient(105deg, #0c2a47, #0e3e55);
+}
+.wft-detail main .b-contact small { font-size: 12px; color: #8adfd9; }
+.wft-detail main .b-contact h2 { font-size: clamp(28px,2.6vw,42px); font-weight: 600; letter-spacing: -.04em; line-height: 1.35; }
+.wft-detail main .b-contact p { color: #d7e5ee; font-size: 16px; }
+.wft-detail main .b-contact a, .wft-detail main .virgin-intro-actions .b-button:first-child {
+  background: white; color: var(--panel) !important; white-space: nowrap;
+}
+.wft-detail main .virgin-intro-actions .b-button:last-child { background: #04162855; border-color: #ffffff96; }
+.wft-detail main .b-contact a:hover, .wft-detail main .virgin-intro-actions .b-button:hover {
+  color: var(--panel) !important; background: #ccefed;
+}
+
+/* Catalog photography. Single products keep their whole silhouette. More views remain swipeable. */
+.wft-detail main .b-products, .wft-detail main .vd-labs { gap: clamp(32px,3.5vw,54px) var(--gap); }
+.wft-detail main :is(.b-product,.vd-lab) {
+  --photo: #f1f5f7;
+  display: flex; flex-direction: column; align-self: stretch; overflow: visible;
+  border-radius: 0; border: 0; background: transparent;
+}
+.wft-detail main .b-tint :is(.b-product,.vd-lab) { --photo: white; }
+.wft-detail main :is(.b-product-images,.vd-lab-image) {
+  background: var(--photo); border-radius: 4px; border: 0; padding: 0; isolation: isolate;
+  scrollbar-width: thin; scrollbar-color: #8da6ba var(--photo); overscroll-behavior-inline: contain;
+}
+.wft-detail main :is(.b-product-images,.vd-lab-image) img {
+  display: block; mix-blend-mode: multiply; object-fit: contain; aspect-ratio: 1.48;
+  height: auto; width: 100%; padding: 4%; max-height: 360px;
+}
+.wft-detail main .b-product-images img:not(:only-child) { width: 87%; flex-basis: 87%; }
+.wft-detail main :is(.b-product-copy,.vd-lab > div:last-child) {
+  display: flex; flex: 1; flex-direction: column; padding: clamp(20px,1.7vw,28px) 0 0;
+}
+.wft-detail main :is(.b-product,.vd-lab) h3 {
+  color: var(--b-ink); font-size: clamp(21px,1.65vw,26px); font-weight: 600;
+  line-height: 1.4; letter-spacing: -.03em; margin: 0 0 12px;
+}
+.wft-detail main .vd-lab small { margin: 0 0 10px; font-size: 11px; }
+.wft-detail main :is(.b-product,.vd-lab) p {
+  color: var(--b-muted); line-height: 1.78; margin: 0; font-size: 16px;
+}
+.wft-detail main .b-product-copy > p:has(+ details) { margin-bottom: 22px; }
+.wft-detail main .b-product details { margin-top: auto; border-top-color: #cbd9e2; padding: 0; }
+.wft-detail main .b-product summary {
+  color: var(--accent); list-style: none; padding: 13px 0; display: flex;
+  align-items: center; justify-content: space-between; gap: 15px; font-size: 15px;
+}
+.wft-detail main .b-product summary::-webkit-details-marker { display: none; }
+.wft-detail main .b-product summary::after {
+  content: ""; flex: none; width: 15px; height: 15px;
+  background: linear-gradient(currentColor 0 0) center/100% 2px no-repeat,
+              linear-gradient(currentColor 0 0) center/2px 100% no-repeat;
+}
+.wft-detail main .b-product details[open] summary::after { background-size: 100% 2px, 0 0; }
+.wft-detail main .b-product summary:hover { color: var(--b-ink); }
+.wft-detail main .b-product details > div { padding: 2px 0 22px; border-bottom: 1px solid var(--b-line); }
+.wft-detail main .b-product h4 { margin-top: 15px; font-size: 16px; }
+.wft-detail main .b-product ul { font-size: 15px; color: var(--b-muted); }
+.wft-detail main .b-product li + li { margin-top: 4px; }
+.wft-detail main .b-product:target h3 { color: var(--accent); }
+.wft-detail main .b-product:target .b-product-images { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wft-detail main .b-products:has(details[open]) .b-product { align-self: start; }
+.wft-detail main .virgin-open {
+  width: 100%; min-height: 48px; margin: 8px 0 0; border: 1px solid var(--accent);
+  color: var(--accent); border-radius: 3px; background: #fff; font-weight: 600;
+}
+.wft-detail main .virgin-open:hover { color: white; background: var(--accent); }
+.wft-detail main :is(.virgin-dialog,.virgin-photo) { border-radius: 5px; }
+.wft-detail main .virgin-dialog { background: var(--paper); }
+.wft-detail main .virgin-photo > div > a { color: var(--accent); font-size: 15px; text-underline-offset: 4px; text-decoration: underline; }
+.wft-detail main .oct20-catalyst { gap: clamp(26px,5vw,80px); }
+.wft-detail main .oct20-catalyst img { padding: var(--pad); border-radius: 4px; }
+.wft-detail main .b-table { scrollbar-color: #829db2 #e5edf2; scrollbar-width: thin; }
+.wft-detail main .b-table table { border-top: 2px solid var(--b-ink); width: 100%; background: white; }
+.wft-detail main .b-table :is(th,td) { border: 0; border-bottom: 1px solid var(--b-line); line-height: 1.65; }
+.wft-detail main .b-table th { color: var(--b-ink); background: #e9f0f5; }
+.wft-detail main .b-table td { color: var(--b-muted); }
+
+/* Applications. Use the four source photos as full-bleed chapter links. */
+.wft-detail main .category-applications + .b-area { padding-block: clamp(30px,4.8vw,75px) 0; }
+.wft-detail main .oct20-apps { gap: clamp(12px,1.45vw,24px); counter-reset: application; }
+.wft-detail main .oct20-apps a {
+  position: relative; display: grid; align-items: end; color: #fff;
+  background: var(--panel); border-radius: 4px; overflow: hidden; isolation: isolate; counter-increment: application;
+}
+.wft-detail main .oct20-apps .application-card-media { aspect-ratio: 4 / 5; border-radius: 0; }
+.wft-detail main .oct20-apps .application-card-media img { object-position: center 48%; }
+.wft-detail main .oct20-apps a::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg,#051929f5, #071d33a8 22%, transparent 64%);
+}
+.wft-detail main .oct20-apps h2 {
+  position: absolute; inset: auto 0 0; z-index: 1; padding: var(--pad); margin: 0;
+  display: flex; justify-content: space-between; align-items: end; gap: 8px; flex-wrap: wrap;
+  font-size: clamp(21px,1.85vw,30px); font-weight: 500; letter-spacing: -.03em; line-height: 1.28;
+}
+.wft-detail main .oct20-apps h2::before {
+  content: counter(application,decimal-leading-zero); flex: 0 0 100%;
+  font-size: 12px; letter-spacing: .12em; color: #a8eeec; font-weight: 600;
+}
+.wft-detail main .oct20-apps h2 span { flex: 1; min-width: 0; }
+.wft-detail main .b-area .content-application {
+  grid-template-columns: minmax(0, .44fr) minmax(0,1fr); gap: clamp(30px,4.6vw,72px);
+}
+.wft-detail main .b-area .content-application > div:first-child {
+  position: sticky; top: calc(var(--b-header-height, 110px) + 30px); background: #fff; border-radius: 4px; overflow: hidden;
+}
+.wft-detail main .b-area .content-application img {
+  display: block; padding: 4%; background: #fff; width: 100%; height: auto; aspect-ratio: 1.25;
+  border: 0; border-radius: 0; margin: 0;
+}
+.wft-detail main .content-application .b-button { width: 100%; margin: 0; border-radius: 0; }
+.wft-detail main .b-area .content-application p { font-size: clamp(16px,1.28vw,19px); color: var(--b-muted); }
+.wft-detail main .content-application table td:first-child { color: var(--b-ink); }
+.wft-detail main .content-application :is(td,th) { font-size: 15px; padding: 16px; }
+.wft-detail main :is(.food-appliance-showcase,.vd-food,.vd-layers,.filter-blueprint,.reference-hvac) {
+  border-radius: 5px; box-shadow: none;
+}
+.wft-detail main :is(.food-appliance-showcase,.vd-food) {
+  background: var(--paper); grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+}
+.wft-detail main .food-appliance-showcase { margin: 0 0 var(--gap); }
+.wft-detail main .food-appliance-showcase img { object-fit: cover; object-position: 62% center; min-height: 0; }
+.wft-detail main :is(.food-appliance-showcase figcaption,.vd-food-copy) { padding: clamp(26px,4.2vw,68px); }
+.wft-detail main .vd-food-photo {
+  background: #e9eff3; padding: var(--pad); align-self: stretch; display: flex; flex-direction: column; justify-content: center;
+}
+.wft-detail main .vd-food-photo img { height: clamp(240px,25vw,400px); }
+.wft-detail main :is(.vd-food-photo small,.food-appliance-showcase small,.vd-link) { color: var(--label); }
+.wft-detail main .vd-chips span { border-color: #c2d3df; border-radius: 3px; color: var(--b-ink); }
+.wft-detail main .vd-link { margin-top: 0; }
+.wft-detail main .vd-layers { background: var(--panel); }
+.wft-detail main .vd-split { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.wft-detail main .vd-layer-list li > b { color: var(--accent); }
+.wft-detail main .reference-hvac { background: white; border-color: var(--b-line); }
+.wft-detail main .reference-hvac figcaption { color: var(--b-ink); background: var(--paper); }
+.wft-detail main .reference-hvac figcaption a { color: var(--accent); white-space: normal; }
+.wft-detail main .vd-filter {
+  background: var(--paper); border: 0; border-radius: 4px; padding: clamp(16px,1.35vw,24px);
+  transition: background-color .2s;
+}
+.wft-detail main .vd-filter img { margin: 0 0 16px; height: clamp(115px,11vw,170px); }
+.wft-detail main .vd-filter p { color: var(--b-muted); }
+.wft-detail main .vd-filter b { color: var(--accent); font-size: 19px; }
+.wft-detail main .vd-filter:hover { background: #e6eff6; transform: none; }
+
+/* Technology and quality. Retain the original numbered diagrams and reading order. */
+.wft-detail main .b-steps li, .wft-detail main .vd-cycle article {
+  padding: var(--pad); background: #fff; border-top: 2px solid var(--accent); border-radius: 0;
+}
+.wft-detail main .b-steps li > span, .wft-detail main .vd-cycle b { color: var(--accent); }
+.wft-detail main .b-feature { background: var(--paper); border-top: 2px solid var(--accent); padding: var(--pad); }
+.wft-detail main .b-feature p { color: var(--b-muted); }
+.wft-detail main .b-feature h3 { font-size: clamp(25px,2.4vw,36px); }
+.wft-detail #material-platform .b-steps li { background: var(--paper); }
+.wft-detail #material-platform .b-steps .design-photo { height: auto; aspect-ratio: 1.6; }
+.wft-detail #material-platform .design-photo[src*="company/"] { object-fit: contain; mix-blend-mode: multiply; }
+.wft-detail #adsorption-methods .b-feature .b-button:hover { background: #265373; }
+.wft-detail main .vd-research-line { background: var(--panel); border-radius: 3px; text-align: center; }
+.wft-detail main .vd-research-line span { line-height: 1.5; flex: 1; }
+.wft-detail main .vd-labs-four { margin-top: clamp(32px,4.5vw,70px); }
+.wft-detail main :is(.quality-step,.quality-parameter,.quality-custom,.content-ip,.quality-step-top svg,.parameter-top img,
+                    .recycle-stage-grid > li,.recycle-stage-art,.recycle-story figure,.recycle-loop) {
+  box-shadow: none; border-radius: 4px;
+}
+.wft-detail main .quality-step-top b { color: #657f90; font-size: 28px; }
+.wft-detail main .quality-step-top svg { width: 46px; height: 46px; }
+.wft-detail main .quality-track, .wft-detail main .quality-phase { min-width: 0; }
+.wft-detail main .quality-parameter, .wft-detail main .quality-step { border: none; }
+.wft-detail main .quality-parameter { padding: 14px 14px 24px; }
+.wft-detail main .quality-custom a { white-space: normal; text-decoration: underline; text-underline-offset: 5px; border-bottom: 0; }
+.wft-detail main :is(.recycle-loop,.quality-custom,.recycle-story figcaption) { background: var(--panel); }
+.wft-detail main .recycle-stage-grid > li { border: 0; }
+.wft-detail main .recycle-stage-art, .wft-detail main .parameter-top img { background: #e7f1f2; }
+.wft-detail main .vd-cycle article { background: var(--paper); }
+.wft-detail main .recycle-story p { color: var(--b-muted); }
+.wft-detail main .vd-cycle h3 { margin-top: 22px; }
+.wft-detail main .vd-cycle p { margin-bottom: 0; }
+
+/* Company profile and plant directory. */
+.wft-detail main .title { margin-bottom: 22px; }
+.wft-detail main .overview-panel, .wft-detail main .ceo-statement,
+.wft-detail main .vision-banner, .wft-detail main .location-card {
+  border-top: 0; border-radius: 4px; box-shadow: none;
+}
+.wft-detail main .overview-panel, .wft-detail main .vision-banner, .wft-detail main .ceo-statement {
+  background: var(--panel); border: none;
+}
+.wft-detail main .ceo-statement .eyebrow, .wft-detail main .vision-banner small { color: #91e2dc; }
+.wft-detail main .value-no, .wft-detail main .location-card small { color: var(--label); }
+.wft-detail main .location-card, .wft-detail main .office-card {
+  padding: var(--pad); border: 0; border-top: 2px solid var(--accent); border-radius: 0;
+}
+.wft-detail main .location-card h3, .wft-detail main .value h3 { font-size: 23px; }
+.wft-detail main .year > strong::after { box-shadow: 0 0 0 5px #e7f3fa; }
+.wft-detail main .location { background: var(--paper); }
+.wft-detail main .vd-stats {
+  max-width: none; width: var(--wft-width); gap: 0; margin: 0 auto var(--wft-space);
+  background: var(--panel); padding: var(--pad) 0; border-radius: 4px;
+}
+.wft-detail main .vd-stats > div { padding: var(--pad); }
+.wft-detail main .vd-stats > div:first-child { border: 0; }
+.wft-detail main .vd-stats > div > strong { color: #9de9e4; }
+.wft-detail main .visit-layout { border-radius: 4px; }
+.wft-detail main .location-panel, .wft-detail.yesan-about-design #vision { background: var(--panel); }
+.wft-detail main .yesan-vision { border-color: #8ce0d8; border-width: 2px; }
+.wft-detail main .about-business-copy { padding: var(--pad); }
+.wft-detail main .about-intro-visual { border-radius: 4px; }
+.wft-detail main .about-intro-visual > span { color: #fff; }
+.wft-detail main .about-intro-visual::before {
+  content: ""; position: absolute; inset: 0; background: linear-gradient(140deg, #071d35ce, transparent 68%);
+}
+.wft-detail main .yesan-overview h2 { margin-top: 12px; letter-spacing: -.03em; }
+.wft-detail #manufacturing .yesan-overview img { border-radius: 4px; }
+.wft-detail #manufacturing .yesan-overview { align-items: center; }
+.wft-detail.yesan-about-design #overview .b-heading h2 { max-width: none; }
+.wft-detail main .office-link { color: var(--accent) !important; }
+.wft-detail #model-guide { padding-bottom: 0; }
+.wft-detail #model-guide .b-heading { margin-bottom: 16px; }
+.wft-detail #model-guide + .b-area { padding-top: 40px; }
+
+@media (min-width: 1001px) {
+  .wft-detail main .b-products { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .wft-detail main .b-products:has(> :nth-child(2):last-child),
+  .wft-detail main .b-products:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .wft-detail main .b-products:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .wft-detail main .b-products:has(> :nth-child(5):last-child) .b-product { grid-column: span 2; }
+  .wft-detail main .b-products:has(> :nth-child(5):last-child) .b-product:nth-child(n+4) { grid-column: span 3; }
+}
+@media (max-width: 1000px) {
+  .wft-detail main .b-area .content-application { grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .wft-detail main .b-area .content-application > div:first-child {
+    position: static; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 20px; padding: 14px;
+  }
+  .wft-detail main .b-area .content-application img { max-height: 220px; }
+  .wft-detail main .design-jump { gap: 0 24px; }
+  .wft-detail main .design-jump a { flex-basis: calc(50% - 12px); }
+  .wft-detail main .b-steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .wft-detail main .vd-stats > div:nth-child(3) { border: 0; }
+  .wft-detail main .vd-layers { padding: 28px; }
+  .wft-detail main .vd-food-copy { padding: 28px; }
+  .wft-detail main .vd-layer { padding: 20px 14px; gap: 12px; }
+  .wft-detail main .category-hero-foot { font-size: 9px; }
+}
+@media (max-width: 760px) {
+  .wft-detail main :is(.category-hero,.b-intro) {
+    --shade: linear-gradient(90deg,#04192ded,#06192d77 85%),linear-gradient(0deg,#021124c2,transparent 60%);
+    min-height: 340px; padding-block: 38px;
+  }
+  .wft-detail main .vd-yesan-intro { padding-block: 38px !important; }
+  .wft-detail main .category-hero-media img { width: 100%; opacity: 1; }
+  .wft-detail main .category-applications .category-hero-media { mask-image: none; }
+  .wft-detail main :is(.category-hero,.b-intro) .b-back { margin: -8px 0 16px; min-height: 44px; }
+  .wft-detail main :is(.category-hero,.b-intro) small { font-size: 11px; gap: 10px; }
+  .wft-detail main :is(.category-hero,.b-intro) small::before { width: 20px; }
+  .wft-detail main :is(.category-hero,.b-intro) h1 { font-size: clamp(33px,8.7vw,42px); line-height: 1.27; margin-bottom: 14px; }
+  html[lang="en"] .wft-detail main :is(.category-hero,.b-intro) h1 { font-size: clamp(32px,8.5vw,40px); }
+  .wft-detail main :is(.category-hero,.b-intro) p { max-width: 32em; }
+  .wft-detail main .category-hero-foot { margin: 30px auto -14px; gap: 4px 16px; letter-spacing: .08em; }
+  .wft-detail main .virgin-intro-actions { gap: 10px; margin-top: 24px; }
+  .wft-detail main .virgin-intro-actions .b-button { white-space: normal; padding-inline: 14px; }
+  .wft-detail main :is(.b-tabs,.subnav-inner,.design-jump) {
+    gap: 0 24px; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-inline: contain;
+    scrollbar-width: thin; scrollbar-color: #a2b6c3 var(--paper); scroll-snap-type: x proximity;
+  }
+  .wft-detail main :is(.b-tabs,.subnav-inner,.design-jump) a {
+    font-size: 15px; min-height: 56px; scroll-snap-align: start; white-space: nowrap; flex: 0 0 auto;
+  }
+  .wft-detail main :is(.b-tabs,.subnav-inner,.design-jump) a:focus-visible { outline-offset: -3px; }
+  .wft-detail main .b-contact > .b-wrap { gap: 24px; }
+  .wft-detail main .b-products, .wft-detail main .b-steps, .wft-detail main .vd-labs,
+  .wft-detail main .vd-food, .wft-detail main .food-appliance-showcase,
+  .wft-detail main .vd-split, .wft-detail main .vd-cycle { grid-template-columns: minmax(0,1fr); }
+  .wft-detail main .food-appliance-showcase img { grid-row: 1; height: auto; }
+  .wft-detail main .food-appliance-showcase figcaption, .wft-detail main .vd-food-copy { padding: 24px; }
+  .wft-detail main .vd-food-photo img { height: auto; aspect-ratio: 1.4; }
+  .wft-detail main .vd-chips { gap: 6px; }
+  .wft-detail main .vd-chips span { padding: 7px 9px; }
+  .wft-detail main .vd-split { gap: 22px; }
+  .wft-detail main .vd-subheading { display: block; }
+  .wft-detail main .vd-subheading h3 { min-width: 0; }
+  .wft-detail main .vd-layer { margin: 12px 0; }
+  .wft-detail main .virgin-dialog { max-width: calc(100vw - 20px); }
+  .wft-detail main .virgin-dialog h2 { font-size: 22px; }
+  .wft-detail main .virgin-dialog-inner > header { padding: 16px; }
+  .wft-detail main .vd-research-line { flex-direction: column; padding: 22px 16px; gap: 8px; }
+  .wft-detail main .vd-research-line span { font-size: 16px; }
+  .wft-detail main .vd-research-line b { transform: rotate(90deg); font-size: 15px; }
+  .wft-detail main .phase-label { flex-wrap: wrap; gap: 10px; }
+  .wft-detail main .phase-label small { flex-basis: 100%; }
+  .wft-detail main .quality-custom a { margin-left: 0; }
+  .wft-detail main .quality-parameter { padding: 8px 8px 18px; }
+  .wft-detail main .quality-parameter h3 { font-size: 17px !important; }
+  .wft-detail main .parameter-top img { height: auto; aspect-ratio: 1; }
+  .wft-detail main .oct20-apps .application-card-media { aspect-ratio: 3 / 4; }
+  .wft-detail main .oct20-apps h2 { padding: 14px; font-size: clamp(18px,4.2vw,24px); }
+  .wft-detail main .oct20-apps h2::before { font-size: 11px; }
+  .wft-detail main .content-application :is(td,th) { padding: 13px 10px; font-size: 14px; }
+  .wft-detail main .content-application th { white-space: normal; }
+  .wft-detail main .vd-stats { padding: 5px; }
+  .wft-detail main .vd-stats > div { padding: 20px 14px; }
+  .wft-detail main .vd-stats > div > strong, .wft-detail main .vd-stats > div > strong > span { font-size: clamp(23px,6.1vw,32px) !important; }
+  .wft-detail main .fact { padding: 24px 15px; min-height: 120px; }
+  .wft-detail main .fact strong { font-size: clamp(20px,5.5vw,26px); }
+  .wft-detail main .about-intro-visual > span { font-size: 22px; }
+}
+@media (max-width: 530px) {
+  .wft-detail main .b-area .content-application > div:first-child { grid-template-columns: minmax(0,1fr); gap: 0; padding: 0; }
+  .wft-detail main .vd-five { grid-template-columns: minmax(0,1fr); }
+  .wft-detail main .vd-filter {
+    display: grid; grid-template-columns: 30% minmax(0,1fr); gap: 6px 14px; align-content: center;
+  }
+  .wft-detail main .vd-filter img { grid-row: 1 / 3; align-self: center; margin: 0; height: 100px; }
+  .wft-detail main .vd-filter h3 { padding-right: 16px; margin: 0; }
+  .wft-detail main .vd-filter p { padding: 0; margin: 0; }
+  .wft-detail main .vd-filter b { top: 12px; right: 12px; bottom: auto; font-size: 16px; }
+  .wft-detail main .vd-layers { padding: 20px; }
+  .wft-detail main .vd-lead { font-size: 17px; }
+  .wft-detail main .vd-stats > div > span { line-height: 1.55; }
+  html[lang="en"] .wft-detail main .oct20-apps h2 { gap: 5px; font-size: 16px; padding: 12px; }
+}
+@media (max-width: 374px) {
+  .wft-detail main .oct20-apps h2 { padding: 12px; gap: 5px; font-size: 16px; }
+  .wft-detail main .vd-stats > div { padding-inline: 8px; }
+  .wft-detail main .virgin-intro-actions .b-button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wft-detail main :is(a,button,.b-button,.b-tabs a,.design-jump a,.vd-filter) { transition: none; }
+}

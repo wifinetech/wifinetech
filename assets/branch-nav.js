@@ -6,9 +6,10 @@
  const close=except=>groups.forEach(g=>{if(g!==except)setOpen(g,false)});
  groups.forEach(g=>{
    const button=g.querySelector('.b-menu-toggle');
-   g.addEventListener('pointerenter',()=>{if(matchMedia('(hover:hover)').matches){close(g);setOpen(g,true)}});
-   g.addEventListener('pointerleave',()=>{if(matchMedia('(hover:hover)').matches&&!g.contains(document.activeElement))setOpen(g,false)});
-   g.querySelector('.b-category-link').addEventListener('focus',()=>{close(g);setOpen(g,true)});
+   const hover=()=>matchMedia('(min-width:1181px) and (hover:hover)').matches;
+   g.addEventListener('pointerenter',()=>{if(hover()){close(g);setOpen(g,true)}});
+   g.addEventListener('pointerleave',()=>{if(hover()&&!g.contains(document.activeElement))setOpen(g,false)});
+   g.querySelector('.b-category-link').addEventListener('focus',()=>{if(hover()){close(g);setOpen(g,true)}});
    button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';close(g);setOpen(g,open)});
    g.addEventListener('focusout',()=>setTimeout(()=>{if(!g.contains(document.activeElement))setOpen(g,false)},0));
    g.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();setOpen(g,false);(button.offsetParent?button:g.querySelector('.b-category-link')).focus();setOpen(g,false)}});
