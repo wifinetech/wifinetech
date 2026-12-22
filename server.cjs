@@ -2,8 +2,12 @@
 const http=require('node:http'), fs=require('node:fs'), path=require('node:path');
 const nodemailer=require('nodemailer');
 const RECIPIENT='wft2@wifinetech.co.kr';
+const PRIMARY_ORIGIN = 'https://wifinetech.co.kr';
+const PREVIEW_ORIGIN = 'https://wifinetech1234-wifinetech.mycafe24.ai';
 function createApp({env=process.env, transport}={}) {
  const root=__dirname, origins=new Set((env.SITE_ORIGIN||'').split(',').map(x=>x.trim()).filter(Boolean));
+ // Keep the existing AI SPACE configuration valid during the domain cutover.
+ if (origins.has(PREVIEW_ORIGIN)) origins.add(PRIMARY_ORIGIN);
  const ready=!!(env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS && origins.size);
  const mail=transport || (ready ? nodemailer.createTransport({host:env.SMTP_HOST,port:465,secure:true,auth:{user:env.SMTP_USER,pass:env.SMTP_PASS},tls:{minVersion:'TLSv1.2',rejectUnauthorized:true},connectionTimeout:10000,greetingTimeout:10000,socketTimeout:15000,disableFileAccess:true,disableUrlAccess:true,logger:false,debug:false}) : null);
  const limits=new Map(); let busy=0;
@@ -11,6 +15,13 @@ function createApp({env=process.env, transport}={}) {
  function json(res,status,obj){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(obj));}
  return http.createServer(async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
+  // Redirect page visits only. Never turn an inquiry POST into a GET.
+  if ((req.method === 'GET' || req.method === 'HEAD') &&
+      /^www\.wifinetech\.co\.kr\.?(?::\d+)?$/i.test(req.headers.host || '') &&
+      req.url.startsWith('/') && !req.url.startsWith('/.well-known/acme-challenge/')) {
+    res.writeHead(301, {Location: PRIMARY_ORIGIN + req.url});
+    return res.end();
+  }
   let url;try{url=new URL(req.url,'http://localhost');}catch{return json(res,400,{ok:false});}
   if(url.pathname==='/api/inquiry-status' && req.method==='GET') return json(res,200,{ready});
   if(url.pathname==='/api/inquiry') {
