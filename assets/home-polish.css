@@ -6,7 +6,7 @@ body:is(.homepage, .design-yesan) {
 body.homepage :is(.brand-engineering,#technology,#products,#solutions),
 body.design-yesan .b-area {padding:var(--wft-space) 0;color:var(--wft-ink);background:#fff;scroll-margin-top:0}
 body.homepage :is(.brand-engineering,#technology,#products,#solutions)>.container,
-body.design-yesan :is(.b-area,#products,.yesan-quality-band)>.b-wrap {width:var(--wft-width);margin-inline:auto}
+body.design-yesan :is(.b-area,#products)>.b-wrap {width:var(--wft-width);margin-inline:auto}
 body.homepage :is(#technology,#solutions) {background:var(--wft-tint)}
 body.homepage :is(.section-head,.home-section-heading),body.design-yesan .b-heading {
   max-width:none;text-align:left;margin:0 0 clamp(28px,3.5vw,54px);padding:0
@@ -17,16 +17,16 @@ body.homepage :is(.section-head,.home-section-heading) {
 }
 body.homepage .section-head>.eyebrow {grid-column:1/-1}
 body.homepage :is(.section-head,.home-section-heading,.tech-copy,.rnd-copy) .eyebrow,
-body.design-yesan :is(.b-heading,.yesan-overview,.yesan-quality-band) small {
+body.design-yesan :is(.b-heading,.yesan-overview) small {
   color:var(--wft-accent);font-size:12px;font-weight:700;letter-spacing:.16em;line-height:1.45;margin:0 0 16px
 }
 body.homepage :is(.section-head,.home-section-heading,.rnd-copy) h2,
-body.design-yesan :is(.b-heading,.yesan-quality-band) h2 {
+body.design-yesan .b-heading h2 {
   font-size:var(--home-title);line-height:1.26;letter-spacing:-.046em;max-width:none;
   margin:0;text-align:left;color:inherit;overflow-wrap:anywhere
 }
 body.homepage :is(.section-head,.home-section-heading,.tech-copy,.rnd-copy)>p,
-body.homepage .home-section-heading p,body.design-yesan :is(.yesan-overview,.yesan-quality-band) p {
+body.homepage .home-section-heading p,body.design-yesan .yesan-overview p {
   color:var(--wft-muted);font-size:clamp(16px,1.23vw,18px);line-height:1.8;
   margin:0;letter-spacing:-.015em;max-width:34em
 }
@@ -420,59 +420,248 @@ body.homepage #products .product:is(:hover,:focus-visible) {background:#f1f7fb}
   .homepage #products .product-no span::before {width:12px}
 }
 
-/* Yesan product samples and specifications. */
-body.design-yesan #products {background:#fff}
-body.design-yesan #products .b-products {
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,3.5vw,54px) var(--home-gutter)
+/* Yesan portfolio. Show the same material at full scale and in close-up. */
+body.design-yesan #products {
+  padding:clamp(56px,5.6vw,96px) 0 clamp(68px,6.5vw,108px);
+  background:#fff;
+  scroll-margin-top:-12px
 }
-body.design-yesan #products .b-product {
-  position:relative;align-self:start;overflow:visible;border-radius:0;box-shadow:none;
-  border:0;background:none;transform:none;min-width:0
+.design-yesan #products .b-heading {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:22px;
+  margin-bottom:clamp(26px,2.8vw,44px)
 }
-body.design-yesan #products .b-product-images {
-  display:grid;place-items:center;isolation:isolate;
-  height:auto;aspect-ratio:1.46;overflow:hidden;background:var(--wft-tint);
-  border-radius:4px;position:relative;padding:0;border:0
+.design-yesan #products .plant-intro-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:26px;
+  padding:15px 23px;
+  border-radius:4px;
+  background:var(--wft-teal);
+  color:#fff;
+  flex:none;
+  min-height:48px;
+  font-size:16px;
+  font-weight:600;
+  line-height:1.4
 }
-body.design-yesan #products .b-product-images img {
-  position:absolute;inset:13% 9% 5%;width:82%;height:82%;max-height:none;
-  object-fit:contain;object-position:center;mix-blend-mode:multiply
+.plant-samples {
+  --sample-gap:clamp(16px,1.6vw,24px);
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:start;
+  gap:var(--sample-gap)
 }
-body.design-yesan #products .product-index {
-  position:absolute;top:17px;left:20px;color:#456781;
-  font-size:11px;font-weight:600;line-height:1.3;letter-spacing:.13em;z-index:1
+.plant-sample {
+  --gutter:clamp(20px,2.2vw,36px);
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  border-radius:4px;
+  color:var(--wft-ink);
+  background:linear-gradient(140deg,#f4f9fa,#e5f1f1)
 }
-body.design-yesan #products .b-product-copy {
-  position:static;padding:22px 0 0;border:0
+.plant-sample-intro {padding:var(--gutter) var(--gutter) 0}
+.plant-sample-code,.plant-sample-code span {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--wft-teal);
+  font-weight:700;
+  font-size:clamp(12px,.9vw,14px);
+  line-height:1.4;
+  letter-spacing:.08em
 }
-body.design-yesan #products h3 {
-  color:var(--wft-ink);font-weight:700;font-size:clamp(22px,1.96vw,30px);letter-spacing:-.035em;
-  line-height:1.35;text-wrap:balance;margin:0
+.plant-sample-code span::after {content:"";width:22px;height:1px;background:currentColor}
+.design-yesan #products h3 {
+  color:var(--wft-ink);
+  font-weight:700;
+  font-size:clamp(23px,2.15vw,32px);
+  letter-spacing:-.04em;
+  line-height:1.27;
+  margin:12px 0 8px
 }
-body.design-yesan #products .product-purpose {
-  color:var(--wft-muted);font-size:16px;line-height:1.65;margin:0;padding:0;grid-column:1/-1
+.design-yesan #products .plant-sample-intro p {
+  font-size:clamp(15px,1.2vw,18px);
+  color:#466173;
+  line-height:1.55;
+  margin:0;
+  letter-spacing:-.02em;
+  word-break:keep-all;
+  text-wrap:balance
 }
-body.design-yesan #products .product-direct>span:last-child {
-  color:var(--wft-accent);font-size:26px;line-height:1.3;position:static;grid-column:2;grid-row:1
+.plant-sample-photo {
+  position:relative;
+  aspect-ratio:1.64;
+  margin:10px 0 12px;
+  overflow:hidden
 }
-body.design-yesan #products .product-purpose {margin-top:9px}
-body.design-yesan #products .product-direct {
-  min-height:52px;padding:12px 0 14px;font-weight:600;color:var(--wft-accent)!important;
-  border-bottom:1px solid var(--wft-line)
+.plant-sample-photo>img {
+  position:absolute;
+  width:86%;
+  height:auto;
+  left:-3%;
+  bottom:0;
+  mask-image:radial-gradient(ellipse 55% 57%,#000 81%,transparent);
+  mix-blend-mode:multiply
 }
-body.design-yesan #products .product-direct:hover {border-color:currentColor}
-body.design-yesan #products details {margin:0;border-bottom:1px solid var(--wft-line)}
-body.design-yesan #products summary {font-size:15px;color:var(--wft-ink);padding:15px 0;line-height:1.6}
-body.design-yesan #products summary:is(:hover,:focus-visible),body.design-yesan #products details[open] summary {color:var(--wft-teal)}
-body.design-yesan #products details[open] {padding-bottom:22px}
-body.design-yesan #products details p {margin:0;color:var(--wft-muted)}
-body.design-yesan #products details h4 {font-size:16px}
-body.design-yesan #products details ul {color:var(--wft-muted);font-size:15px}
-body.design-yesan #products .product-catalog-link,body.design-yesan #recycle-flow .b-button,body.design-yesan .yesan-quality-band .b-button {
-  padding:14px 24px;background:var(--wft-accent);border:1px solid transparent;border-radius:4px;
-  color:white!important;margin:36px 0 0;justify-content:center
+/* The lens crops the very same photograph, including the actual particle texture. */
+.plant-sample-lens {
+  position:absolute;
+  top:6%;
+  right:7%;
+  width:25%;
+  aspect-ratio:1
 }
-body.design-yesan #products .product-catalog-link:hover {background:#005f5b}
+.plant-sample-lens::before {
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:111%;
+  height:10px;
+  background:radial-gradient(circle at calc(100% - 5px) 50%,#00958d 0 2.5px,#fff 3px 4.5px,transparent 5px),
+    linear-gradient(#fff,#fff) left center / calc(100% - 5px) 1.5px no-repeat;
+  transform-origin:left center;
+  transform:translateY(-50%) rotate(158deg);
+  filter:drop-shadow(0 0 1px #295360)
+}
+.plant-sample-lens span {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  border:4px solid white;
+  border-radius:50%;
+  box-shadow:0 0 0 1px #93b9bb,0 5px 16px #0b494a1a;
+  background:#fff
+}
+.plant-sample-lens img {
+  position:absolute;
+  width:975%;
+  max-width:none;
+  height:auto;
+  top:50%;
+  left:50%;
+  transform:translate(-65%,-40%)
+}
+/* A single row with two separate controls. Only the summary expands inline. */
+.plant-sample-link,.plant-sample details {grid-area:3 / 1}
+.plant-sample-link,.design-yesan #products summary {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:clamp(56px,4.6vw,70px);
+  width:fit-content;
+  font-size:clamp(15px,1.08vw,17px);
+  font-weight:600;
+  line-height:1.45;
+  cursor:pointer
+}
+.design-yesan #products .plant-sample-link {
+  align-self:start;
+  margin-left:var(--gutter);
+  color:var(--wft-teal);
+  z-index:1
+}
+.plant-sample-link svg {margin-right:4px}
+.plant-sample-link::before {content:"";position:absolute;inset:0;border-radius:4px}
+.design-yesan #products .plant-sample-link:focus-visible {outline:0}
+.plant-sample-link:focus-visible::before {outline:3px solid var(--wft-teal);outline-offset:3px}
+.plant-sample-link:is(:hover,:focus-visible) span {text-decoration:underline;text-underline-offset:4px}
+body.design-yesan #products details {
+  margin:0 var(--gutter);
+  border:0;
+  border-top:1px solid #bed6d9;
+  padding:0
+}
+.design-yesan #products summary {
+  margin-left:auto;
+  position:relative;
+  z-index:2;
+  list-style:none;
+  padding:0;
+  color:var(--wft-ink)
+}
+.plant-sample summary::-webkit-details-marker {display:none}
+.plant-sample summary::after {
+  content:"";
+  width:15px;
+  height:15px;
+  background:linear-gradient(currentColor,currentColor) center / 100% 1.5px no-repeat,
+    linear-gradient(currentColor,currentColor) center / 1.5px 100% no-repeat
+}
+.plant-sample details[open] summary::after {background-size:100% 1.5px,0 0}
+.design-yesan #products summary:is(:hover,:focus-visible),.design-yesan #products details[open] summary {color:var(--wft-teal)}
+.plant-specs {position:relative;z-index:2;padding-bottom:var(--gutter)}
+.design-yesan #products details p,.design-yesan #products details ul {
+  margin:0;
+  font-size:15px;
+  color:#415f71;
+  line-height:1.7;
+  overflow-wrap:anywhere
+}
+.plant-sample details h4 {font-size:17px;font-weight:600;margin:20px 0 6px}
+.plant-sample details ul {padding-left:1.15em;list-style:disc}
+.plant-sample details li::marker {color:var(--wft-teal)}
+/* A single open sheet uses the row. Multiple open sheets stay under their samples for comparison. */
+@media (min-width:761px) {
+  .plant-samples {container-type:inline-size}
+  .plant-sample:nth-child(2) {--column:1}
+  .plant-sample:nth-child(3) {--column:2}
+  /* Expand across the grid only when no preceding or following sibling is open. */
+  .plant-sample:not(.plant-sample:has(details[open]) ~ *):not(:has(~ .plant-sample details[open])) details[open] .plant-specs {
+    width:100cqw;
+    margin-left:calc(-1 * var(--gutter) - var(--column,0) * (100cqw + var(--sample-gap)) / 3);
+    box-sizing:border-box;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    column-gap:var(--sample-gap);
+    padding:24px 0 var(--gutter);
+    border-top:2px solid var(--wft-teal);
+    background:#eff6f6;
+    border-radius:0 0 4px 4px
+  }
+  .plant-specs>p {grid-column:1/-1}
+  .plant-specs>* {padding-inline:var(--gutter)}
+  .plant-specs {margin-inline:calc(-1 * var(--gutter))}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .plant-sample-photo>img,.plant-sample-link svg {transition:transform .35s ease}
+  .plant-sample:has(.plant-sample-link:hover) .plant-sample-photo>img {transform:scale(1.035)}
+  .plant-sample-link:hover svg {transform:translateX(3px)}
+}
+@media (min-width:761px) {
+  .design-yesan #products:lang(en) h3 {min-height:2.54em}
+  .design-yesan #products:lang(en) .plant-sample-intro p {min-height:3.1em}
+}
+@media (min-width:761px) and (max-width:1000px) {
+  .plant-samples {--sample-gap:12px}
+  .plant-sample {--gutter:16px}
+  .design-yesan #products h3 {font-size:clamp(20px,2.45vw,23px)}
+  .design-yesan #products .plant-sample-intro p {font-size:14px}
+  .plant-sample-link,.design-yesan #products summary {font-size:14px;gap:6px}
+  .plant-sample-link svg {width:18px;margin-right:0}
+  .design-yesan #products .plant-intro-link {font-size:14px;gap:16px;padding:14px 17px}
+}
+@media (max-width:760px) {
+  body.design-yesan #products {padding:46px 0 56px}
+  .design-yesan #products .b-heading {flex-wrap:wrap;gap:16px}
+  .design-yesan #products .b-heading small {margin-bottom:14px}
+  .design-yesan #products h2 {font-size:clamp(25px,7.7vw,40px)}
+  .design-yesan #products .plant-intro-link {font-size:14px;gap:14px;padding:11px 16px;min-height:44px}
+  .plant-samples {grid-template-columns:minmax(0,1fr);gap:16px}
+  .plant-sample {--gutter:clamp(20px,5.7vw,32px)}
+  .plant-sample-photo {width:min(100%,400px);margin-inline:auto}
+  .design-yesan #products h3 {font-size:clamp(23px,6.3vw,30px);margin:8px 0 6px}
+}
+/* Keep the sticky header within the English mobile preview when a scrollbar is present. */
+@media (390px < width <= 414px) {
+  .wft.design-yesan:lang(en) .b-header {gap:4px}
+}
 
 /* Cheongju applications. The introduction follows the product text grid.
    Let the photos span the page and fade into the research section below. */
@@ -549,9 +738,9 @@ body.homepage #solutions {
 }
 .homepage #solutions .application-tile:focus-visible {outline:3px solid #91e9ff;outline-offset:-5px;z-index:1}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  body.homepage #products .product img,body.design-yesan #products .b-product-images img,
+  body.homepage #products .product img,
   body.homepage #solutions .application-tile img {transition:transform .65s cubic-bezier(.22,.68,.2,1)}
-  body.homepage #products .product:hover img,body.design-yesan #products .b-product:hover img,
+  body.homepage #products .product:hover img,
   body.homepage #solutions .application-tile:hover img {transform:scale(1.055)}
   body.homepage #solutions .tile-arrow {transition:transform .28s ease}
   body.homepage #solutions .application-tile:hover .tile-arrow {transform:translate(4px,-4px)}
@@ -663,7 +852,7 @@ body.homepage #solutions {
   padding:clamp(64px,6.4vw,116px) 0 clamp(68px,6.6vw,120px) clamp(44px,5.4vw,94px);
   box-sizing:border-box
 }
-.plant-intro-copy small,.design-yesan #business .b-heading small {
+.plant-intro-copy small,.regen-copy small,.design-yesan :is(#business,#products) .b-heading small {
   display:flex;
   align-items:center;
   gap:13px;
@@ -673,7 +862,7 @@ body.homepage #solutions {
   line-height:1.4;
   font-weight:700
 }
-.plant-intro-copy small::before,.design-yesan #business .b-heading small::before {
+.plant-intro-copy small::before,.regen-copy small::before,.design-yesan :is(#business,#products) .b-heading small::before {
   content:"";width:34px;height:2px;background:currentColor
 }
 .design-yesan .plant-intro-copy h2 {
@@ -718,7 +907,7 @@ body.homepage #solutions {
   background:var(--wft-teal);
   color:#fff
 }
-.plant-intro-link:is(:hover,:focus-visible) {background:#005e59}
+.plant-intro-link:is(:hover,:focus-visible),.design-yesan #products .plant-intro-link:is(:hover,:focus-visible) {background:#005e59}
 .plant-intro-links .plant-intro-location {gap:8px;color:var(--wft-muted);font-size:15px;font-weight:500}
 .plant-intro-location svg {color:var(--wft-teal)}
 .plant-intro-location:is(:hover,:focus-visible) span {color:var(--wft-teal);text-decoration:underline;text-underline-offset:5px}
@@ -741,8 +930,8 @@ body.homepage #solutions {
   .plant-intro-visual svg {width:18px;height:18px}
   .plant-intro-visual span+span {padding-left:9px;font-size:11px}
   .plant-intro-copy {width:var(--wft-width);margin:auto;padding:40px 0 50px}
-  .plant-intro-copy small,.design-yesan #business .b-heading small {font-size:11px;gap:10px}
-  .plant-intro-copy small::before,.design-yesan #business .b-heading small::before {width:26px}
+  .plant-intro-copy small,.regen-copy small,.design-yesan :is(#business,#products) .b-heading small {font-size:11px;gap:10px}
+  .plant-intro-copy small::before,.regen-copy small::before,.design-yesan :is(#business,#products) .b-heading small::before {width:26px}
   .design-yesan .plant-intro-copy h2 {font-size:clamp(27px,8.4vw,44px);margin:16px 0 18px}
   .design-yesan .plant-intro-copy:lang(zh) h2 {font-size:clamp(20px,6.2vw,40px)}
   .design-yesan .plant-intro-copy p {font-size:clamp(15px,3.9vw,17px);line-height:1.78}
@@ -865,7 +1054,7 @@ body.design-yesan #business {
 }
 @media (max-width:760px) {
   body.design-yesan #business {padding-top:46px}
-  .design-yesan #business .b-heading small {margin-bottom:14px}
+  .design-yesan :is(#business,#products) .b-heading small {margin-bottom:14px}
   .design-yesan #business .b-heading h2 {font-size:clamp(25px,7.7vw,40px);text-wrap:balance}
   .plant-business {grid-template-columns:minmax(0,1fr);row-gap:16px}
   .plant-business-link {--inset:clamp(20px,5.7vw,34px);min-height:clamp(316px,78vw,400px)}
@@ -879,24 +1068,206 @@ body.design-yesan #business {
   .design-yesan #business h3:lang(en) {font-size:24px}
 }
 
-/* Recovery cycle. */
-body.design-yesan #recycle-flow {background:#09253b;color:white}
-body.design-yesan #recycle-flow .b-heading small {color:#89dcd6}
-body.design-yesan #recycle-flow .b-steps {gap:44px;margin:0}
-body.design-yesan #recycle-flow li {padding:0;background:none;border:0;border-radius:0}
-body.design-yesan #recycle-flow .process-icon {
-  height:clamp(148px,13vw,200px);padding:14px;background:#eff5f7;border-radius:4px;margin:0
+/* Yesan regeneration. Keep the visual sequence in the same order as the list. */
+body.design-yesan #recycle-flow {
+  --regen-ink:#061e32;
+  --regen-mint:#81e6da;
+  --stage-size:clamp(60px,5.2vw,78px);
+  padding:0 0 clamp(60px,5.6vw,96px);
+  background:var(--regen-ink);
+  color:#fff;
+  scroll-margin-top:-12px
 }
-body.design-yesan #recycle-flow li>span:not(.process-next) {margin-top:20px;line-height:1.55;color:#89dcd6}
-body.design-yesan #recycle-flow h3 {margin:7px 0 10px;font-size:clamp(21px,1.8vw,26px);line-height:1.35;letter-spacing:-.03em}
-body.design-yesan #recycle-flow p {font-size:16px;color:#d1dfe8;line-height:1.65}
-body.design-yesan #recycle-flow .process-next {
-  top:calc(clamp(148px,13vw,200px) / 2 - 12px);right:-34px;
-  color:#89dcd6;font-size:22px;width:24px;height:24px;line-height:24px;text-align:center
+.regen-intro {position:relative;isolation:isolate}
+.regen-visual {
+  position:absolute;
+  inset:0 0 0 auto;
+  width:64%;
+  margin:0;
+  z-index:-1
 }
-body.design-yesan #recycle-flow li:nth-child(3) .process-next {bottom:-34px}
-body.design-yesan #recycle-flow .b-button {background:transparent;border-color:#7fa6bc;margin-top:44px}
-body.design-yesan #recycle-flow .b-button:hover {border-color:white;background:#ffffff15}
+.regen-visual img {
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:60% 60%
+}
+.regen-visual::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,var(--regen-ink),#061e32d9 12%,transparent 42%),
+    linear-gradient(0deg,var(--regen-ink),#061e3255 23%,transparent 46%)
+}
+.regen-visual figcaption {
+  position:absolute;
+  z-index:1;
+  right:calc((100vw - var(--wft-width)) / 2);
+  bottom:9%;
+  color:#d3e0e8;
+  font-size:12px;
+  font-weight:400;
+  line-height:1.45;
+  text-shadow:0 1px 4px #001525
+}
+.regen-copy {
+  width:var(--wft-width);
+  margin:auto;
+  padding-block:clamp(56px,5.6vw,96px) clamp(50px,4.3vw,78px)
+}
+.regen-copy small {color:var(--regen-mint)}
+.design-yesan .regen-copy h2 {
+  color:inherit;
+  margin:clamp(16px,1.4vw,24px) 0 16px;
+  font-size:clamp(32px,3.42vw,52px);
+  letter-spacing:-.047em;
+  font-weight:700;
+  line-height:1.22;
+  text-wrap:balance
+}
+.design-yesan .regen-copy:lang(en) h2 {font-size:clamp(25px,3.03vw,48px);letter-spacing:-.032em}
+.design-yesan .regen-copy:lang(zh) h2 {letter-spacing:0}
+.design-yesan #recycle-flow .regen-copy p {
+  width:min(42%,24em);
+  margin:0;
+  color:#d8e7ef;
+  font-size:clamp(16px,1.24vw,19px);
+  line-height:1.75;
+  text-wrap:balance;
+  word-break:keep-all
+}
+.design-yesan #recycle-flow:lang(zh) p {word-break:normal}
+.regen-copy .plant-intro-link {
+  display:inline-flex;
+  align-items:center;
+  gap:24px;
+  min-height:48px;
+  margin-top:clamp(22px,2vw,32px);
+  padding:13px 22px;
+  border:1px solid #83babb;
+  border-radius:4px;
+  color:#fff;
+  font-size:16px;
+  line-height:1.4;
+  font-weight:600
+}
+.regen-copy .plant-intro-link:is(:hover,:focus-visible) {background:#006f6b;border-color:var(--regen-mint)}
+.regen-copy .plant-intro-link:focus-visible {outline:2px solid white;outline-offset:4px}
+.regen-steps {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  width:var(--wft-width);
+  list-style:none;
+  margin:clamp(10px,1.4vw,26px) auto 0;
+  padding:0;
+  text-align:center
+}
+.design-yesan #recycle-flow .regen-steps li {
+  grid-area:auto;
+  padding:0;
+  background:none;
+  border:none
+}
+.regen-symbol {position:relative;color:#e4f4f9}
+.regen-accent {color:var(--regen-mint);fill:#4ee6d41a}
+.regen-symbol svg {display:block;width:var(--stage-size);height:var(--stage-size);margin:auto}
+.regen-steps li:not(:last-child) .regen-symbol::after {
+  content:"";
+  position:absolute;
+  width:calc(100% - var(--stage-size) - 34px);
+  height:11px;
+  left:100%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  background:#66b9bb;
+  clip-path:polygon(0 45%,calc(100% - 3px) 45%,calc(100% - 8px) 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,calc(100% - 8px) 100%,calc(100% - 3px) 55%,0 55%)
+}
+.design-yesan #recycle-flow .regen-steps h3 {
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:9px;
+  margin:18px 0 10px;
+  font-size:clamp(20px,1.55vw,24px);
+  line-height:1.35;
+  letter-spacing:-.03em;
+  font-weight:700
+}
+.regen-steps h3 span:first-child {
+  color:var(--regen-mint);
+  font-size:.72em;
+  font-weight:600;
+  letter-spacing:.02em;
+  font-variant-numeric:tabular-nums
+}
+.design-yesan #recycle-flow .regen-steps p {
+  margin:0 auto;
+  padding:0 clamp(9px,1vw,16px);
+  color:#c5d7e4;
+  font-size:clamp(15px,1.05vw,16px);
+  font-weight:400;
+  line-height:1.65;
+  word-break:keep-all;
+  text-wrap:balance
+}
+.design-yesan #recycle-flow:lang(en) h3 {font-size:clamp(16px,1.27vw,19px);letter-spacing:-.018em;gap:6px}
+@media (min-width:1101px) and (max-width:1240px) {
+  .regen-steps:lang(en) {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:38px}
+  .regen-steps:lang(en) li:nth-child(3) .regen-symbol::after {display:none}
+  .design-yesan #recycle-flow:lang(en) .regen-steps p {max-width:18em}
+}
+@media (max-width:1100px) {
+  .regen-steps {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:38px}
+  .regen-steps li:nth-child(3) .regen-symbol::after {display:none}
+  .design-yesan #recycle-flow .regen-steps p {max-width:18em}
+  .regen-visual {width:59%}
+  .design-yesan #recycle-flow .regen-copy p {width:47%}
+}
+@media (max-width:760px) {
+  body.design-yesan #recycle-flow {--stage-size:54px;padding-bottom:48px}
+  .regen-intro {display:flex;flex-direction:column-reverse}
+  .regen-copy {padding:46px 0 0}
+  .design-yesan .regen-copy h2,.design-yesan .regen-copy:lang(en) h2 {
+    font-size:clamp(25px,7.7vw,40px);
+    margin:14px 0 12px
+  }
+  .design-yesan #recycle-flow .regen-copy p {width:auto;max-width:24em;font-size:15px}
+  .regen-copy .plant-intro-link {font-size:14px;gap:14px;padding:11px 16px;min-height:44px;margin-top:18px}
+  .regen-visual {
+    position:relative;
+    width:100%;
+    height:clamp(206px,52vw,310px);
+    margin-top:-18px
+  }
+  .regen-visual::after {
+    background:linear-gradient(var(--regen-ink),transparent 35%,transparent 55%,var(--regen-ink))
+  }
+  .regen-visual figcaption {right:20px;bottom:7%;font-size:11px}
+  .regen-steps {grid-template-columns:1fr;gap:0;text-align:left;margin-top:6px}
+  .design-yesan #recycle-flow .regen-steps li {
+    display:grid;
+    grid-template-columns:var(--stage-size) 1fr;
+    column-gap:clamp(18px,5.6vw,30px);
+    align-items:center;
+    padding-block:18px
+  }
+  .regen-symbol {grid-row:1/3;align-self:stretch;display:grid;place-items:center}
+  .regen-steps li:not(:last-child) .regen-symbol::after {
+    display:block;
+    left:50%;
+    top:calc(100% + 18px);
+    width:21px;
+    transform:translate(-50%,-50%) rotate(90deg)
+  }
+  .design-yesan #recycle-flow .regen-steps h3 {margin:0 0 5px;justify-content:flex-start;font-size:20px}
+  .design-yesan #recycle-flow .regen-steps p {max-width:none;margin:0;padding:0;text-wrap:pretty}
+  .design-yesan #recycle-flow .regen-steps li:last-child {padding-bottom:0}
+}
+@media (max-width:355px) {
+  .design-yesan #recycle-flow:lang(en) .regen-steps h3 {font-size:17px;gap:6px}
+}
 
 /* Cheongju research. Continue the navy beneath the application photographs. */
 body.homepage #rnd {background:#09253b;color:white;scroll-margin-top:-12px}
@@ -986,176 +1357,360 @@ body.homepage #rnd {background:#09253b;color:white;scroll-margin-top:-12px}
   #rnd:lang(en) .rnd-tag span {font-size:clamp(14px,3.7vw,17px)}
 }
 
-body.design-yesan .yesan-quality-band {background:var(--wft-tint);color:var(--wft-ink);padding:var(--wft-space) 0}
-body.design-yesan .yesan-quality-band>.b-wrap {display:block}
-body.design-yesan .yesan-quality-band>.b-wrap>div {width:47%}
-body.design-yesan .yesan-quality-band h2 {font-size:clamp(28px,2.8vw,44px)}
-body.design-yesan .yesan-quality-band p {margin-top:22px}
-body.design-yesan .yesan-quality-band .quality-band-photo {left:auto;right:0;width:48%;opacity:1;object-position:center}
-body.design-yesan .yesan-quality-band .b-button {margin-top:24px}
-body.design-yesan .yesan-quality-band .b-button:hover {background:#005f5b}
+/* Yesan quality uses the same two-column image and caption as the plant overview. */
+body.design-yesan #quality {
+  padding:0;
+  background:linear-gradient(130deg,#eaf4f6,#f6f9fa);
+  color:var(--wft-ink)
+}
+#quality .plant-intro-visual img {object-position:48% 50%}
+#quality .plant-intro-visual::after {
+  background:linear-gradient(180deg,#061e322e,transparent 24%,transparent 66%,#061e32e6)
+}
+#quality .plant-intro-copy {padding-block:clamp(50px,4.5vw,80px)}
+#quality .plant-intro-copy h2 {
+  margin:clamp(16px,1.4vw,24px) 0 16px;
+  font-size:clamp(24px,3.17vw,49px);
+  line-height:1.24;
+  letter-spacing:-.048em;
+  word-break:keep-all
+}
+#quality:lang(en) .plant-intro-copy h2 {font-size:clamp(18px,2.3vw,36px);letter-spacing:-.034em}
+#quality:lang(zh) .plant-intro-copy h2 {letter-spacing:0}
+#quality .plant-intro-copy p {max-width:28em;line-height:1.72;text-wrap:balance}
+.quality-measures {
+  --symbol:clamp(38px,3.2vw,48px);
+  --symbol-gap:clamp(12px,1.3vw,20px);
+  --measure-columns:32% minmax(0,1fr);
+  margin:clamp(22px,1.9vw,32px) 0 0;
+  border-top:1px solid #a7c0ca;
+  line-height:1.5
+}
+.quality-measures>div {
+  position:relative;
+  display:grid;
+  grid-template-columns:var(--measure-columns);
+  align-items:center;
+  gap:3px 12px;
+  min-height:var(--symbol);
+  box-sizing:content-box;
+  padding-block:clamp(12px,1.04vw,17px);
+  padding-left:calc(var(--symbol) + var(--symbol-gap));
+  border-bottom:1px solid #c9dbe1
+}
+.quality-measures dt {
+  font-size:clamp(17px,1.34vw,21px);
+  font-weight:700;
+  letter-spacing:-.03em
+}
+.quality-measures svg {
+  position:absolute;
+  top:50%;
+  left:0;
+  transform:translateY(-50%);
+  width:var(--symbol);
+  height:var(--symbol);
+  color:#125675
+}
+.quality-measures .sample-accent {stroke:var(--wft-teal);fill:#b0e8e2}
+.quality-measures dd {
+  color:#3b576a;
+  margin:0;
+  font-size:clamp(15px,1.14vw,18px);
+  letter-spacing:-.015em;
+  font-weight:500;
+  word-break:keep-all;
+  text-wrap:pretty
+}
+#quality .plant-intro-links {margin-top:clamp(24px,2.1vw,34px)}
+@media (max-width:1060px) {
+  .quality-measures>div {column-gap:6px}
+  .quality-measures dt {font-size:16px}
+  .quality-measures dd {font-size:14px}
+}
+@media (max-width:760px) {
+  #quality .plant-intro-copy {padding:38px 0 48px}
+  #quality .plant-intro-copy h2 {font-size:clamp(21px,8.4vw - 5px,40px);margin:14px 0 12px}
+  #quality:lang(en) .plant-intro-copy h2 {font-size:clamp(17px,5.24vw,32px)}
+  #quality .plant-intro-copy p {font-size:15px}
+  .quality-measures {--symbol:34px;--symbol-gap:10px}
+  .quality-measures>div {padding-block:14px}
+}
+/* Leave space for longer names on narrow screens and in English. */
+.quality-measures:lang(en) {--measure-columns:minmax(0,1fr)}
+.quality-measures:lang(en) dd {word-break:normal;text-wrap:balance}
+@media (max-width:440px),(min-width:761px) and (max-width:929px) {
+  .quality-measures {--measure-columns:minmax(0,1fr)}
+}
 
 @media(max-width:900px) {
   body.homepage :is(.section-head,.home-section-heading) {grid-template-columns:1fr;gap:0}
   body.homepage .section-head p,body.homepage .home-section-heading p {margin-top:16px}
-  body.design-yesan #products .product-index {top:12px;left:14px;font-size:10px}
-  body.design-yesan #products .b-products {gap:28px 18px}
-}
-@media(max-width:760px) {
-  body.design-yesan #products .b-products {grid-template-columns:1fr;gap:40px}
-  body.design-yesan #products .b-product-images {max-height:325px}
-  body.design-yesan #recycle-flow .b-steps {gap:40px;grid-template-columns:1fr}
-  body.design-yesan #recycle-flow li {display:grid;grid-template-columns:34% minmax(0,1fr);column-gap:20px;align-content:center}
-  body.design-yesan #recycle-flow .process-icon {height:100%;min-height:120px;max-height:175px;grid-row:1/4;align-self:center;padding:8px}
-  body.design-yesan #recycle-flow li>span:not(.process-next) {margin:0}
-  body.design-yesan #recycle-flow h3 {margin:4px 0 6px}
-  body.design-yesan #recycle-flow p {font-size:15px}
-  body.design-yesan #recycle-flow .b-steps li:nth-child(n) .process-next {inset:auto auto -32px calc(17% - 12px);transform:rotate(90deg)}
-  body.design-yesan .yesan-quality-band {display:flex;flex-direction:column-reverse;gap:32px;padding-bottom:0}
-  body.design-yesan .yesan-quality-band .quality-band-photo {position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1.7;z-index:auto}
-  body.design-yesan .yesan-quality-band>.b-wrap>div {width:auto}
-}
-@media(max-width:600px) {
-  body.design-yesan :is(#recycle-flow,#products)>.b-wrap>.b-button {width:100%}
 }
 
-/* Cheongju inquiries. Keep the copy and form on the same grid as the lab above. */
-body.homepage #contact.inquiry-section {
+/* Shared inquiry form and responsive layout for both plants. */
+body.wft-home #contact.inquiry-section {
   --contact-pad:clamp(46px,4vw,74px);
   --intro-width:calc(var(--wft-width) * .36);
   padding:0;border:0;scroll-margin-top:-12px
 }
-body.homepage #contact.inquiry-section>.container {
+body.wft-home #contact.inquiry-section>.container {
   width:100%;gap:0;align-items:stretch;
   grid-template-columns:1fr var(--intro-width) calc(var(--wft-width) - var(--intro-width)) 1fr
 }
-.homepage #contact .inquiry-heading {
+.wft-home #contact .inquiry-heading {
   grid-column:1/3;position:relative;isolation:isolate;overflow:hidden;
   max-width:none;color:white;background:#06243e
 }
-.homepage #contact .inquiry-art,.homepage #contact .inquiry-heading::after {
+.wft-home #contact .inquiry-art,.wft-home #contact .inquiry-heading::after {
   position:absolute;inset:auto 0 0;z-index:-1;width:100%;height:75%;
   object-fit:cover;object-position:62% bottom
 }
-.homepage #contact .inquiry-heading::after {
+.wft-home #contact .inquiry-heading::after {
   content:"";background:linear-gradient(180deg,#06243e,#06243ee8 15%,#06243e54 43%,transparent 75%),
     linear-gradient(100deg,#041f39a6,transparent 75%)
 }
-.homepage #contact .inquiry-intro {
+.wft-home #contact .inquiry-intro {
   width:var(--intro-width);margin-left:auto;
   padding:var(--contact-pad) clamp(24px,2.6vw,46px) clamp(170px,14vw,265px) 0
 }
-.homepage #contact .deep-kicker {
+.wft-home #contact .deep-kicker {
   display:flex;align-items:center;gap:14px;color:#92ddff;
   font-size:clamp(12px,.85vw,14px);line-height:1.5;font-weight:700;letter-spacing:.15em
 }
-.homepage #contact .deep-kicker::before {content:"";width:38px;height:2px;background:currentColor}
-.homepage #contact .inquiry-heading h2 {
+.wft-home #contact .deep-kicker::before {content:"";width:38px;height:2px;background:currentColor}
+.wft-home #contact .inquiry-heading h2 {
   margin:clamp(16px,1.4vw,24px) 0 18px;color:white;
   font-weight:700;font-size:clamp(36px,3.48vw,56px);line-height:1.24;letter-spacing:-.05em;
   word-break:keep-all;text-wrap:balance
 }
-.homepage #contact:lang(zh) .inquiry-heading h2 {word-break:normal;letter-spacing:0}
-.homepage #contact .inquiry-heading p {
+.wft-home #contact:lang(zh) .inquiry-heading h2 {word-break:normal;letter-spacing:0}
+.wft-home #contact .inquiry-heading p {
   margin:0;max-width:19em;color:#e3eff9;font-size:clamp(16px,1.18vw,19px);
   line-height:1.75;letter-spacing:-.015em;word-break:keep-all;text-wrap:balance
 }
-.homepage #contact .inquiry-phone {
+.wft-home #contact .inquiry-phone {
   display:inline-flex;align-items:center;gap:16px;padding-top:22px;
   margin-top:clamp(24px,2vw,34px);border-top:1px solid #c8edff61;
   color:white;font-size:14px;font-weight:500;line-height:1.5
 }
-.homepage #contact .inquiry-phone svg {flex:none;color:#92ddff}
-.homepage #contact .inquiry-phone strong {
+.wft-home #contact .inquiry-phone svg {flex:none;color:#92ddff}
+.wft-home #contact .inquiry-phone strong {
   display:block;margin-top:3px;font-weight:600;font-size:clamp(20px,1.6vw,26px);line-height:1.3;letter-spacing:.01em
 }
-.homepage #contact .inquiry-phone:is(:hover,:focus-visible) strong {text-decoration:underline;text-underline-offset:5px}
+.wft-home #contact .inquiry-phone:is(:hover,:focus-visible) strong {text-decoration:underline;text-underline-offset:5px}
 
-.homepage #contact #inquiry-form {
+.wft-home #contact #inquiry-form {
   grid-column:3/4;border:0;padding:var(--contact-pad) 0 var(--contact-pad) clamp(38px,4.2vw,76px)
 }
-.homepage #contact .inquiry-form-head {
+.wft-home #contact .inquiry-form-head {
   display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;
   padding-bottom:18px;border-bottom:2px solid var(--wft-ink);margin-bottom:24px
 }
-.homepage #contact .inquiry-form-head h3 {
+.wft-home #contact .inquiry-form-head h3 {
   margin:0;color:var(--wft-ink);font-size:clamp(23px,1.8vw,28px);
   font-weight:700;line-height:1.32;letter-spacing:-.035em;text-wrap:balance
 }
-.homepage #contact .inquiry-required {
+.wft-home #contact .inquiry-required {
   font-size:14px;color:var(--wft-muted);line-height:1.5;font-weight:500
 }
-.homepage #contact :is(.inquiry-required,label) [aria-hidden] {color:#c53d31;font-weight:700}
-.homepage #contact .inquiry-fields {grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(18px,1.6vw,28px)}
-.homepage #contact .inquiry-field {gap:8px}
-.homepage #contact .inquiry-field label {font-size:16px;line-height:1.5;letter-spacing:-.015em}
-.homepage #contact .inquiry-field :is(input,select,textarea) {
+.wft-home #contact :is(.inquiry-required,label) [aria-hidden] {color:#c53d31;font-weight:700}
+.wft-home #contact .inquiry-fields {grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(18px,1.6vw,28px)}
+.wft-home #contact .inquiry-field {gap:8px}
+.wft-home #contact .inquiry-field label {font-size:16px;line-height:1.5;letter-spacing:-.015em}
+.wft-home #contact .inquiry-field :is(input,select,textarea) {
   min-width:0;min-height:50px;padding:11px 14px;background:#f8fafc;
   line-height:1.55;border:1px solid #b7c9d6;scroll-margin-block:20px
 }
-.homepage #contact .inquiry-field textarea {min-height:138px;resize:vertical}
-.homepage #contact .inquiry-field :is(input,select,textarea):hover {border-color:#6789a2}
-.homepage #contact .inquiry-field :is(input,select,textarea):focus {
-  border-color:var(--wft-blue);outline:1px solid var(--wft-blue);background:white
+.wft-home #contact .inquiry-field textarea {min-height:138px;resize:vertical}
+.wft-home #contact .inquiry-field :is(input,select,textarea):hover {border-color:#6789a2}
+.wft-home #contact .inquiry-field :is(input,select,textarea):focus {
+  border-color:var(--wft-accent);outline:1px solid var(--wft-accent);background:white
 }
-.homepage #contact .inquiry-field :user-invalid {border-color:#be4033}
-.homepage #contact :is(.field-help,.inquiry-disclosure) {
+.wft-home #contact .inquiry-field :user-invalid {border-color:#be4033}
+.wft-home #contact :is(.field-help,.inquiry-disclosure) {
   font-size:14px;line-height:1.65;margin:0;text-wrap:pretty;overflow-wrap:anywhere
 }
-.homepage #contact .inquiry-bottom {
+.wft-home #contact .inquiry-bottom {
   margin-top:24px;display:flex;flex-direction:row;gap:20px;align-items:center;justify-content:space-between
 }
-.homepage #contact .inquiry-actions {width:auto}
-.homepage #contact #send-inquiry {
+.wft-home #contact .inquiry-actions {width:auto}
+.wft-home #contact #send-inquiry {
   display:inline-flex;align-items:center;justify-content:center;gap:24px;
-  padding:0 26px;min-height:54px;line-height:1.5;white-space:nowrap;background:var(--wft-blue)
+  padding:0 26px;min-height:54px;line-height:1.5;white-space:nowrap;background:var(--wft-accent)
 }
-.homepage #contact #send-inquiry:hover:not(:disabled) {background:var(--wft-ink)}
-.homepage #contact #send-inquiry:disabled {cursor:wait;background:#506c80}
-.homepage #contact #inquiry-status:not(:empty) {
+.wft-home #contact #send-inquiry:hover:not(:disabled) {background:var(--wft-ink)}
+.wft-home #contact #send-inquiry:disabled {cursor:wait;background:#506c80}
+.wft-home #contact #inquiry-status:not(:empty) {
   margin:18px 0 0;padding:14px 18px;overflow-wrap:anywhere;
-  color:var(--wft-ink);background:#edf6fc;border-left:3px solid var(--wft-blue)
+  color:var(--wft-ink);background:#edf6fc;border-left:3px solid var(--wft-accent)
 }
-.homepage #contact #inquiry-status[data-state=success]:not(:empty) {
+.wft-home #contact #inquiry-status[data-state=success]:not(:empty) {
   color:#10584b;background:#eff9f6;border-color:var(--wft-teal)
 }
-.homepage #contact #inquiry-status[data-state=error]:not(:empty) {
+.wft-home #contact #inquiry-status[data-state=error]:not(:empty) {
   color:#93291e;background:#fff3f1;border-color:#be4033
 }
 @media(max-width:940px) {
-  body.homepage #contact.inquiry-section>.container {display:block}
-  .homepage #contact .inquiry-intro,.homepage #contact #inquiry-form {
+  body.wft-home #contact.inquiry-section>.container {display:block}
+  .wft-home #contact .inquiry-intro,.wft-home #contact #inquiry-form {
     width:var(--wft-width);margin-inline:auto;padding:38px 0
   }
-  .homepage #contact .inquiry-art,.homepage #contact .inquiry-heading::after {
+  .wft-home #contact .inquiry-art,.wft-home #contact .inquiry-heading::after {
     width:74%;height:100%;left:auto;object-position:72% center
   }
-  .homepage #contact .inquiry-heading::after {
+  .wft-home #contact .inquiry-heading::after {
     background:linear-gradient(90deg,#06243e,#06243ee6 14%,#06243e33 80%)
   }
-  .homepage #contact .inquiry-heading h2 {max-width:9em}
-  .homepage #contact .inquiry-phone {padding-top:16px;margin-top:20px}
+  .wft-home #contact .inquiry-heading h2 {max-width:9em}
+  .wft-home #contact .inquiry-phone {padding-top:16px;margin-top:20px}
 }
 @media(max-width:760px) {
-  .homepage #contact .deep-kicker {gap:12px;font-size:11px}
-  .homepage #contact .deep-kicker::before {width:28px}
-  .homepage #contact .inquiry-heading h2 {font-size:clamp(24px,7.2vw,36px);margin:16px 0 14px}
-  .homepage #contact .inquiry-heading p {font-size:15px;max-width:17em}
-  .homepage #contact .inquiry-art,.homepage #contact .inquiry-heading::after {width:100%}
-  .homepage #contact .inquiry-heading::after {
+  .wft-home #contact .deep-kicker {gap:12px;font-size:11px}
+  .wft-home #contact .deep-kicker::before {width:28px}
+  .wft-home #contact .inquiry-heading h2 {font-size:clamp(24px,7.2vw,36px);margin:16px 0 14px}
+  .wft-home #contact .inquiry-heading p {font-size:15px;max-width:17em}
+  .wft-home #contact .inquiry-art,.wft-home #contact .inquiry-heading::after {width:100%}
+  .wft-home #contact .inquiry-heading::after {
     background:linear-gradient(95deg,#06243ef7,#06243edb 40%,#06243e30 100%)
   }
-  .homepage #contact .inquiry-phone {gap:12px;font-size:13px}
-  .homepage #contact .inquiry-phone svg {width:24px}
-  .homepage #contact .inquiry-fields {grid-template-columns:minmax(0,1fr);gap:17px}
-  .homepage #contact .inquiry-field {gap:6px}
-  .homepage #contact .inquiry-form-head {margin-bottom:20px;padding-bottom:14px}
-  .homepage #contact .inquiry-form-head h3 {font-size:21px}
-  .homepage #contact .inquiry-field label {font-size:15px}
-  .homepage #contact .inquiry-field select {padding-inline:10px;letter-spacing:-.02em}
-  .homepage #contact :is(.inquiry-required,.field-help,.inquiry-disclosure) {font-size:13px}
-  .homepage #contact .inquiry-bottom {flex-direction:column;align-items:stretch;gap:14px;margin-top:20px}
-  .homepage #contact #send-inquiry {width:100%}
+  .wft-home #contact .inquiry-phone {gap:12px;font-size:13px}
+  .wft-home #contact .inquiry-phone svg {width:24px}
+  .wft-home #contact .inquiry-fields {grid-template-columns:minmax(0,1fr);gap:17px}
+  .wft-home #contact .inquiry-field {gap:6px}
+  .wft-home #contact .inquiry-form-head {margin-bottom:20px;padding-bottom:14px}
+  .wft-home #contact .inquiry-form-head h3 {font-size:21px}
+  .wft-home #contact .inquiry-field label {font-size:15px}
+  .wft-home #contact .inquiry-field select {padding-inline:10px;letter-spacing:-.02em}
+  .wft-home #contact :is(.inquiry-required,.field-help,.inquiry-disclosure) {font-size:13px}
+  .wft-home #contact .inquiry-bottom {flex-direction:column;align-items:stretch;gap:14px;margin-top:20px}
+  .wft-home #contact #send-inquiry {width:100%}
+}
+
+/* Yesan. Continue the center line from the lab image into the contact area. */
+body.design-yesan #contact.inquiry-section {
+  --intro-width:calc(var(--wft-width) / 2);
+  --contact-pad:clamp(40px,4vw,70px);
+  --contact-ink:#061e32;
+  --contact-mint:#81e6da
+}
+.design-yesan #contact .inquiry-heading {background:linear-gradient(#162f44,var(--contact-ink) 64px)}
+.design-yesan #contact .inquiry-art {object-position:right bottom}
+.design-yesan #contact .inquiry-heading::after {
+  background:linear-gradient(var(--contact-ink),#061e32d9 13%,transparent 55%),
+             linear-gradient(105deg,#061e32d9 16%,transparent 85%)
+}
+.design-yesan #contact .inquiry-intro {
+  padding-right:clamp(30px,4vw,76px);
+  padding-bottom:clamp(152px,14vw,245px)
+}
+.design-yesan #contact .deep-kicker {
+  gap:13px;color:var(--contact-mint);font-size:clamp(12px,1vw,15px);letter-spacing:.12em
+}
+.design-yesan #contact .deep-kicker::before {width:34px}
+.design-yesan #contact .inquiry-heading h2 {
+  max-width:9em;font-size:clamp(34px,3.42vw,52px);margin-block:clamp(16px,1.4vw,24px) 16px
+}
+.design-yesan #contact .inquiry-heading p {max-width:22em;color:#d8e7ef;line-height:1.72}
+.design-yesan #contact:lang(zh) .inquiry-heading p {word-break:normal}
+.plant-contact-links {
+  display:grid;
+  width:fit-content;
+  max-width:100%;
+  gap:20px;
+  text-shadow:0 1px 4px #061e32;
+  border-top:1px solid #9ad9da66;
+  margin-top:clamp(24px,2.1vw,36px);
+  padding:clamp(22px,1.9vw,32px) 0 0
+}
+.plant-contact-links a {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  min-height:44px;
+  width:fit-content;
+  color:#fff;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.5
+}
+.plant-contact-links svg {color:var(--contact-mint);flex:none}
+.plant-contact-links a span span {color:#c8e2e8}
+.plant-contact-links strong {
+  display:block;
+  margin-top:3px;
+  font-size:clamp(19px,1.5vw,24px);
+  line-height:1.35;
+  font-weight:600
+}
+.plant-contact-links a:is(:hover,:focus-visible) strong {text-decoration:underline;text-underline-offset:5px}
+.plant-contact-links a:focus-visible {outline:2px solid var(--contact-mint);outline-offset:5px}
+.design-yesan #contact #inquiry-form {padding-left:clamp(36px,5.4vw,94px)}
+.design-yesan #contact .inquiry-fields {gap:18px clamp(16px,1.5vw,26px)}
+.design-yesan #contact .inquiry-field {gap:6px}
+.design-yesan #contact .inquiry-field :is(input,select,textarea) {
+  min-height:48px;
+  padding:10px 12px;
+  background-color:#f6fafb;
+  border-color:#b9cdd3
+}
+.design-yesan #contact .inquiry-field textarea {height:136px;min-height:120px;resize:vertical}
+.design-yesan #contact .inquiry-field :is(input,select,textarea):hover {border-color:#719a9b}
+.design-yesan #contact .inquiry-field :is(input,select,textarea):focus {background-color:#fff}
+.design-yesan #contact .inquiry-field :user-invalid {border-color:#be4033}
+.design-yesan #contact .inquiry-field select {
+  appearance:none;
+  padding-right:36px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath fill='none' stroke='%23007e78' stroke-width='1.75' d='m1 1 6 6 6-6'/%3E%3C/svg%3E");
+  background-position:right 14px center;
+  background-repeat:no-repeat
+}
+@media (forced-colors:active) {
+  .design-yesan #contact .inquiry-field select {appearance:auto;background-image:none;padding-right:8px}
+}
+@media (min-width:1150px) {
+  .design-yesan #contact:lang(en) .inquiry-fields {grid-template-columns:minmax(266px,1fr) minmax(0,1fr)}
+}
+@media (min-width:941px) and (max-width:1149px) {
+  .design-yesan #contact:lang(en) .inquiry-field:has(select),
+  .design-yesan #contact:lang(en) .inquiry-field:has(#subject) {grid-column:1/-1}
+}
+@media (max-width:940px) {
+  .design-yesan #contact .inquiry-heading {background:var(--contact-ink)}
+  .design-yesan #contact .inquiry-intro,.design-yesan #contact #inquiry-form {padding:38px 0}
+  .design-yesan #contact .inquiry-heading::after {
+    background:linear-gradient(90deg,var(--contact-ink) 4%,#061e32e6 29%,transparent 88%)
+  }
+  .plant-contact-links {
+    margin-top:20px;
+    padding:16px 0 0;
+    gap:22px;
+    grid-template-columns:auto auto
+  }
+  .plant-contact-links a {gap:12px}
+  .plant-contact-links svg {width:22px}
+}
+@media (max-width:760px) {
+  .design-yesan #contact .inquiry-intro {padding-block:34px 26px}
+  .design-yesan #contact .deep-kicker {font-size:11px;gap:10px}
+  .design-yesan #contact .deep-kicker::before {width:26px}
+  .design-yesan #contact .inquiry-heading h2 {font-size:clamp(26px,7.7vw,38px);margin-block:14px 12px}
+  .design-yesan #contact .inquiry-heading p {max-width:19em}
+  .design-yesan #contact .inquiry-heading::after {
+    background:linear-gradient(100deg,#061e32f7,#061e32ce 44%,#061e324d)
+  }
+  .design-yesan #contact #inquiry-form {padding-block:32px 44px}
+  .design-yesan #contact .inquiry-fields {row-gap:16px}
+  .design-yesan #contact .inquiry-field select {padding-left:10px}
+  .plant-contact-links strong {font-size:16px}
+  .plant-contact-links a {font-size:13px}
+}
+@media (max-width:560px) {
+  .plant-contact-links {grid-template-columns:minmax(0,1fr);gap:0;padding-top:9px;margin-top:18px}
+  .plant-contact-links a span span {
+    position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+  }
+  .plant-contact-links strong {margin-top:0}
 }
 
 /* Cheongju footer. Align navigation and contact details with the inquiry form. */
