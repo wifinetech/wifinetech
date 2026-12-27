@@ -7,7 +7,7 @@ body.homepage :is(.brand-engineering,#technology,#products,#solutions),
 body.design-yesan .b-area {padding:var(--wft-space) 0;color:var(--wft-ink);background:#fff;scroll-margin-top:0}
 body.homepage :is(.brand-engineering,#technology,#products,#solutions)>.container,
 body.design-yesan :is(.b-area,#products,.yesan-quality-band)>.b-wrap {width:var(--wft-width);margin-inline:auto}
-body.homepage :is(#technology,#solutions),body.design-yesan #business {background:var(--wft-tint)}
+body.homepage :is(#technology,#solutions) {background:var(--wft-tint)}
 body.homepage :is(.section-head,.home-section-heading),body.design-yesan .b-heading {
   max-width:none;text-align:left;margin:0 0 clamp(28px,3.5vw,54px);padding:0
 }
@@ -31,14 +31,12 @@ body.homepage .home-section-heading p,body.design-yesan :is(.yesan-overview,.yes
   margin:0;letter-spacing:-.015em;max-width:34em
 }
 body.homepage .home-section-heading p {margin-bottom:12px}
-body.homepage :is(.home-section-heading,.brand-engineering .engineering-message) .editorial-link,
-body.design-yesan :is(#overview,#business) .b-button {
+body.homepage :is(.home-section-heading,.brand-engineering .engineering-message) .editorial-link {
   display:inline-flex;align-items:center;width:fit-content;min-height:44px;
   padding:8px 0;background:transparent;border:0;border-bottom:1px solid currentColor;
   border-radius:0;color:var(--wft-accent)!important;font-weight:600;font-size:16px
 }
-body.homepage :is(.home-section-heading,.brand-engineering .engineering-message) .editorial-link:hover,
-body.design-yesan :is(#overview,#business) .b-button:hover {background:transparent;color:var(--wft-ink)!important}
+body.homepage :is(.home-section-heading,.brand-engineering .engineering-message) .editorial-link:hover {background:transparent;color:var(--wft-ink)!important}
 html[lang="zh-CN"] body:is(.homepage,.design-yesan) main :is(.b-area,.yesan-quality-band,.brand-engineering,#technology,#products,#solutions,#rnd) :is(h2,h3,p,li) {
   word-break:normal;letter-spacing:.01em
 }
@@ -286,7 +284,7 @@ body.homepage #technology {
   #technology .method-title h4 {margin-top:3px}
 }
 
-body.design-yesan .yesan-overview h2,body.design-yesan #business h3 {
+body.design-yesan .yesan-overview h2 {
   font-size:clamp(26px,2.4vw,36px);line-height:1.35;letter-spacing:-.038em;
   color:var(--wft-ink);margin:0 0 18px
 }
@@ -609,26 +607,279 @@ body.homepage #solutions {
   .homepage #solutions .application-caption p {min-height:3.1em}
 }
 
-/* Yesan plant, business lines and the recovery cycle. */
-body.design-yesan #overview>.b-wrap {
-  grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
-  gap:clamp(28px,3.5vw,54px) clamp(36px,6vw,96px)
+/* Yesan plant. The photograph meets the hero and the next section edge to edge. */
+.design-yesan .plant-intro {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  color:var(--wft-ink);
+  background:#fff;
+  scroll-margin-top:-12px
 }
-body.design-yesan #overview .b-heading {margin:0}
-body.design-yesan #overview .overview-visual {align-self:stretch;height:auto;min-height:390px}
-body.design-yesan #overview .overview-visual img {position:absolute;inset:0;object-position:67% center}
-body.design-yesan #overview .overview-mark {left:7%;top:8%;font-size:clamp(72px,7vw,120px);color:var(--wft-ink)}
-body.design-yesan #overview .overview-mark span {font-size:11px;letter-spacing:.14em;margin-top:10px}
-body.design-yesan #overview .yesan-overview {padding:20px 0}
-body.design-yesan #overview .yesan-overview p {margin:0 0 16px}
-body.design-yesan #overview .yesan-overview .b-button {margin-top:6px}
-body.design-yesan #business .b-two {gap:clamp(32px,4vw,64px);grid-template-columns:repeat(2,minmax(0,1fr))}
-body.design-yesan #business .b-feature {display:flex;flex-direction:column;overflow:visible;background:none;border-radius:0}
-body.design-yesan #business .business-photo {height:auto;aspect-ratio:16/9;border-radius:4px;object-position:67% center}
-body.design-yesan #business .business-body {padding:28px 0 0;display:flex;flex-direction:column;align-items:start;flex:1}
-body.design-yesan #business small {font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--wft-teal);margin-bottom:12px}
-body.design-yesan #business p {font-size:clamp(16px,1.16vw,18px);color:var(--wft-muted);margin:0 0 20px;min-height:0;max-width:36em}
-body.design-yesan #business .b-button {margin-top:auto}
+.plant-intro-visual {
+  position:relative;
+  margin:0;
+  isolation:isolate;
+  background:#082336;
+  color:#fff
+}
+.plant-intro-visual img {
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:49% 49%
+}
+.plant-intro-visual::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(180deg,#04172542,transparent 29%,transparent 58%,#041725e6)
+}
+.plant-intro-visual figcaption {
+  position:absolute;
+  left:calc(100% - var(--wft-width)/2);
+  bottom:clamp(28px,3vw,50px);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.4
+}
+.plant-intro-visual svg {color:#85e7de}
+.plant-intro-visual span+span {
+  padding-left:12px;
+  border-left:1px solid #ffffff66;
+  color:#d3e3eb;
+  font-size:12px;
+  font-weight:400
+}
+.plant-intro-copy {
+  align-self:center;
+  width:calc(var(--wft-width)/2);
+  padding:clamp(64px,6.4vw,116px) 0 clamp(68px,6.6vw,120px) clamp(44px,5.4vw,94px);
+  box-sizing:border-box
+}
+.plant-intro-copy small,.design-yesan #business .b-heading small {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  color:var(--wft-teal);
+  font-size:clamp(12px,1vw,15px);
+  letter-spacing:.12em;
+  line-height:1.4;
+  font-weight:700
+}
+.plant-intro-copy small::before,.design-yesan #business .b-heading small::before {
+  content:"";width:34px;height:2px;background:currentColor
+}
+.design-yesan .plant-intro-copy h2 {
+  margin:clamp(18px,1.55vw,26px) 0 clamp(20px,1.85vw,30px);
+  font-size:clamp(32px,3.45vw,54px);
+  line-height:1.22;
+  letter-spacing:-.049em;
+  font-weight:700;
+  color:inherit
+}
+.plant-intro-copy h2 span {display:block}
+.plant-intro-copy:lang(en) h2 {letter-spacing:-.035em}
+.plant-intro-copy:lang(zh) h2 {font-size:clamp(22px,2.7vw,42px);letter-spacing:0}
+.design-yesan .plant-intro-copy p {
+  margin:0;
+  color:var(--wft-muted);
+  font-size:clamp(16px,1.26vw,19px);
+  font-weight:400;
+  line-height:1.85;
+  letter-spacing:-.012em;
+  text-wrap:balance
+}
+.plant-intro-links {
+  display:flex;
+  gap:clamp(22px,2.1vw,38px);
+  align-items:center;
+  margin-top:clamp(30px,2.8vw,46px)
+}
+.plant-intro-links a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  font-weight:600;
+  font-size:16px;
+  line-height:1.4
+}
+.plant-intro-links .plant-intro-link {
+  padding:15px 23px;
+  border-radius:4px;
+  gap:26px;
+  background:var(--wft-teal);
+  color:#fff
+}
+.plant-intro-link:is(:hover,:focus-visible) {background:#005e59}
+.plant-intro-links .plant-intro-location {gap:8px;color:var(--wft-muted);font-size:15px;font-weight:500}
+.plant-intro-location svg {color:var(--wft-teal)}
+.plant-intro-location:is(:hover,:focus-visible) span {color:var(--wft-teal);text-decoration:underline;text-underline-offset:5px}
+@media (prefers-reduced-motion:no-preference) {
+  .plant-intro-link {transition:background .2s}
+  .plant-intro-link svg {transition:transform .2s}
+  .plant-intro-link:is(:hover,:focus-visible) svg {transform:translateX(4px)}
+}
+@media (max-width:1000px) {
+  .plant-intro-copy {padding:54px 0 58px 36px}
+  .design-yesan .plant-intro-copy:lang(ko) h2 {font-size:3.65vw}
+  .plant-intro-links {gap:18px}
+  .plant-intro-links .plant-intro-link {font-size:14px;gap:16px;padding:14px 17px}
+  .plant-intro-links .plant-intro-location {gap:6px;font-size:14px}
+}
+@media (max-width:760px) {
+  .design-yesan .plant-intro {grid-template-columns:minmax(0,1fr)}
+  .plant-intro-visual {height:clamp(215px,64vw,370px)}
+  .plant-intro-visual figcaption {left:calc((100% - var(--wft-width))/2);bottom:20px;font-size:12px;gap:9px}
+  .plant-intro-visual svg {width:18px;height:18px}
+  .plant-intro-visual span+span {padding-left:9px;font-size:11px}
+  .plant-intro-copy {width:var(--wft-width);margin:auto;padding:40px 0 50px}
+  .plant-intro-copy small,.design-yesan #business .b-heading small {font-size:11px;gap:10px}
+  .plant-intro-copy small::before,.design-yesan #business .b-heading small::before {width:26px}
+  .design-yesan .plant-intro-copy h2 {font-size:clamp(27px,8.4vw,44px);margin:16px 0 18px}
+  .design-yesan .plant-intro-copy:lang(zh) h2 {font-size:clamp(20px,6.2vw,40px)}
+  .design-yesan .plant-intro-copy p {font-size:clamp(15px,3.9vw,17px);line-height:1.78}
+  .plant-intro-links {flex-wrap:wrap;gap:8px 20px;margin-top:26px}
+}
+@media (max-width:370px), (min-width:761px) and (max-width:880px) {
+  .plant-intro-links {gap:10px 14px}
+  .plant-intro-links .plant-intro-link {gap:10px;padding-inline:13px}
+  .plant-intro-link svg {width:19px}
+  .plant-intro-links .plant-intro-location {font-size:13px;gap:4px}
+  .plant-intro-location svg {width:17px}
+}
+
+/* Yesan business lines share the plant intro's center axis and the product margins. */
+body.design-yesan #business {
+  padding:clamp(56px,5.6vw,96px) 0 0;
+  scroll-margin-top:-12px;
+  background:linear-gradient(#eff6f7, #f4f8fa 50%, #fff)
+}
+.design-yesan #business .b-heading {margin-bottom:clamp(26px,2.8vw,44px)}
+.plant-business {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:clamp(16px,1.6vw,24px)
+}
+.plant-business-link {
+  --inset:clamp(24px,2.8vw,46px);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:1fr auto auto;
+  align-items:start;
+  padding:var(--inset);
+  box-sizing:border-box;
+  border-radius:4px;
+  color:#fff;
+  background:#061e30
+}
+.plant-business-link img,.plant-business-link::before {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-2;
+  object-fit:cover;
+  object-position:65% top
+}
+.plant-business-link::before {
+  content:"";
+  z-index:-1;
+  background:linear-gradient(180deg,transparent 29%,#041a2d99 55%,#041a2dd9 74%,#041a2dfc)
+}
+.plant-business-label {
+  grid-column:1/-1;
+  align-self:end;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#85e7de;
+  font-weight:600;
+  font-size:clamp(11px,.87vw,13px);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  line-height:1.4;
+  text-shadow:0 1px 4px #03182c
+}
+.plant-business-label span {display:inline-flex;align-items:center;gap:10px;font-size:1.17em}
+.plant-business-label span::after {content:"";width:22px;height:1px;background:currentColor}
+.design-yesan #business h3 {
+  grid-column:1/-1;
+  margin:10px 0 12px;
+  color:#fff;
+  font-size:clamp(28px,2.65vw,40px);
+  font-weight:700;
+  letter-spacing:-.04em;
+  line-height:1.22
+}
+.design-yesan #business p {
+  margin:0;
+  max-width:27em;
+  min-height:0;
+  color:#e0edf4;
+  font-size:clamp(16px,1.16vw,18px);
+  font-weight:400;
+  letter-spacing:-.01em;
+  line-height:1.65;
+  text-wrap:balance
+}
+.plant-business-arrow {
+  grid-column:2;
+  grid-row:3;
+  align-self:end;
+  margin-left:22px;
+  width:clamp(42px,3.6vw,54px);
+  height:auto;
+  border-radius:50%;
+  border:1px solid #ffffff96;
+  color:#fff
+}
+.plant-business-link:is(:hover,:focus-visible) .plant-business-arrow {
+  background:#85e7de;border-color:#85e7de;color:#041a2d
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .plant-business-link img {transition:transform .55s ease-out}
+  .plant-business-link:hover img {transform:scale(1.035)}
+  .plant-business-arrow {transition:background-color .2s,color .2s,border-color .2s}
+}
+/* Keep headings level when one translation needs an extra line of copy. */
+@media (min-width:761px) {
+  .plant-business {grid-template-rows:1fr auto auto;min-height:clamp(345px,30vw,458px)}
+  .plant-business-link {grid-row:span 3;grid-template-rows:subgrid}
+}
+@media (max-width:1080px) {
+  .design-yesan #business h3 {grid-column:1}
+  .design-yesan #business p {grid-column:1/-1;font-size:15px;max-width:30em}
+  .plant-business-arrow {grid-row:2;align-self:center;width:38px;margin-left:10px}
+  .plant-business-link::before {background:linear-gradient(180deg,transparent 22%,#041a2db8 55%,#041a2d 94%)}
+}
+@media (max-width:760px) {
+  body.design-yesan #business {padding-top:46px}
+  .design-yesan #business .b-heading small {margin-bottom:14px}
+  .design-yesan #business .b-heading h2 {font-size:clamp(25px,7.7vw,40px);text-wrap:balance}
+  .plant-business {grid-template-columns:minmax(0,1fr);row-gap:16px}
+  .plant-business-link {--inset:clamp(20px,5.7vw,34px);min-height:clamp(316px,78vw,400px)}
+  .plant-business-label {font-size:10px;letter-spacing:.06em}
+  .design-yesan #business h3 {margin:8px 0 10px}
+}
+@media (max-width:365px) {
+  .plant-business-label,.plant-business-label span {gap:6px;letter-spacing:0}
+  .plant-business-label span::after {width:12px}
+  .plant-business-arrow {width:34px}
+  .design-yesan #business h3:lang(en) {font-size:24px}
+}
+
+/* Recovery cycle. */
 body.design-yesan #recycle-flow {background:#09253b;color:white}
 body.design-yesan #recycle-flow .b-heading small {color:#89dcd6}
 body.design-yesan #recycle-flow .b-steps {gap:44px;margin:0}
@@ -748,18 +999,10 @@ body.design-yesan .yesan-quality-band .b-button:hover {background:#005f5b}
   body.homepage :is(.section-head,.home-section-heading) {grid-template-columns:1fr;gap:0}
   body.homepage .section-head p,body.homepage .home-section-heading p {margin-top:16px}
   body.design-yesan #products .product-index {top:12px;left:14px;font-size:10px}
-  body.design-yesan #overview>.b-wrap {grid-template-columns:1fr}
-  body.design-yesan #overview .overview-visual {min-height:0;aspect-ratio:1.8}
-  body.design-yesan #overview .yesan-overview {padding:0}
-  body.design-yesan #overview .yesan-overview p {max-width:44em}
   body.design-yesan #products .b-products {gap:28px 18px}
 }
 @media(max-width:760px) {
-  body.design-yesan #overview .overview-visual {aspect-ratio:1.4}
-  body.design-yesan #overview .overview-mark {font-size:64px}
-  body.design-yesan #overview .overview-mark span {font-size:9px}
-  body.design-yesan #business .b-two,body.design-yesan #products .b-products {grid-template-columns:1fr;gap:40px}
-  body.design-yesan #business .business-body {padding:22px 0 0}
+  body.design-yesan #products .b-products {grid-template-columns:1fr;gap:40px}
   body.design-yesan #products .b-product-images {max-height:325px}
   body.design-yesan #recycle-flow .b-steps {gap:40px;grid-template-columns:1fr}
   body.design-yesan #recycle-flow li {display:grid;grid-template-columns:34% minmax(0,1fr);column-gap:20px;align-content:center}

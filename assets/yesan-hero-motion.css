@@ -1,14 +1,211 @@
-/* Approved 10-second Yesan scene; live multilingual text above masked video. */
-.yesan .yesan-tech-hero{position:relative;isolation:isolate;background:#031923;min-height:560px;height:37.0833vw;max-height:800px;overflow:hidden;padding:0}
-.yesan .yesan-tech-hero:before,.yesan .yesan-tech-hero:after{display:none}
-.yesan-motion-video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:-1;mask-image:linear-gradient(90deg,transparent 60%,#000 69%);-webkit-mask-image:linear-gradient(90deg,transparent 60%,#000 69%)}
-.yesan .yesan-tech-hero>.b-wrap{height:100%;width:76%;max-width:none;margin:auto;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:30px 0}
-.yesan .yesan-hero-copy{width:59%;max-width:760px;margin:0}
-.yesan .yesan-hero-copy small{color:#a0e9e1;font-size:clamp(12px,.8vw,16px);letter-spacing:.12em}
-.yesan .yesan-hero-copy h1{font-size:clamp(40px,4.3vw,84px);line-height:1.13;color:white;margin:24px 0;letter-spacing:-.055em;word-break:keep-all}
-.yesan .yesan-hero-copy p{font-size:clamp(15px,1.08vw,21px);line-height:1.8;color:#c0ced4;word-break:keep-all;margin:0}
-.yesan .yesan-hero-actions{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
-.yesan .yesan-hero-track{position:static;width:65%;margin:38px 0 0;padding-top:18px;border-top:1px solid #ffffff30;display:grid;grid-template-columns:repeat(3,1fr)}
-.yesan .yesan-hero-track div{background:transparent;border:0;padding:0}
-@media(max-width:760px){.yesan .yesan-tech-hero{height:auto;min-height:680px}.yesan .yesan-tech-hero>.b-wrap{width:88%;padding:48px 0 28px}.yesan .yesan-hero-copy{width:100%}.yesan .yesan-hero-copy h1{font-size:40px}.yesan .yesan-hero-track{width:100%;margin-top:200px}.yesan-motion-video{object-fit:cover;object-position:right;mask-image:linear-gradient(to bottom,transparent 52%,#000 78%);-webkit-mask-image:linear-gradient(to bottom,transparent 52%,#000 78%)}.yesan .yesan-hero-copy p{max-width:95%}}
-@media(prefers-reduced-motion:no-preference){.yesan-hero-copy small,.yesan-hero-copy h1,.yesan-hero-copy p,.yesan-hero-actions{animation:yesan-enter .75s both}.yesan-hero-copy h1{animation-delay:.12s}.yesan-hero-copy p{animation-delay:.26s}.yesan-hero-actions{animation-delay:.4s}@keyframes yesan-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+/* The poster and the movie use the same fixed 1536 × 1024 camera frame. */
+.wft-home.yesan .yesan-tech-hero {
+  --stage-height:clamp(610px,calc(96svh - var(--wft-header)),900px);
+  --aqua:#85e7de;
+  min-height:var(--stage-height);
+  overflow:clip;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:space-between;
+  background:radial-gradient(ellipse at 54% 15%,#10374b,transparent 62%),#041725;
+}
+.yesan-tech-hero .yesan-plant {
+  position:absolute;
+  z-index:-2;
+  width:clamp(74%,calc(var(--stage-height) * 1.66),85%);
+  aspect-ratio:3/2;
+  top:max(1.65%,calc((100% - 50vw) * .36));
+  right:0;
+  /* Keep the panorama on the same layer when playback begins. */
+  will-change:opacity;
+  mask-image:linear-gradient(90deg,transparent,#000 35%),
+    linear-gradient(0deg,transparent,black 28%,black 94%,transparent);
+  mask-composite:intersect;
+  pointer-events:none;
+}
+.yesan-plant .yesan-plant-still {
+  display:block;
+  width:100%;
+  height:auto;
+}
+.wft-home.yesan .yesan-plant .yesan-motion-video {
+  position:absolute;
+  inset:0;
+  z-index:0;
+  width:100%;
+  height:100%;
+  aspect-ratio:3/2;
+  object-fit:contain;
+  object-position:center;
+  opacity:0;
+  will-change:opacity;
+  -webkit-mask-image:none;
+  mask-image:none;
+}
+/* Follow the belt and the illuminated return path. The kiln, hopper and
+   conveyor supports stay in the still, even during the two light passes. */
+.yesan-plant .yesan-motion-video.over-still {
+  clip-path:polygon(
+    74.4% 29.4%, 75.4% 29%, 77.3% 30.4%, 87% 42.1%, 90.3% 42.6%,
+    92.4% 44%, 92.4% 24%, 100% 24%, 100% 66%, 78% 72%, 65% 70%,
+    58% 60%, 58% 48%, 72% 44.7%, 80.7% 45.2%, 83.3% 47.4%,
+    85.1% 50.1%, 86.6% 50.6%, 85.4% 45%, 74.6% 32.1%
+  );
+}
+.wft-home.yesan .yesan-plant .yesan-motion-video.has-frame {opacity:1}
+.wft-home.yesan .yesan-tech-hero::before {
+  z-index:-1;
+  background:linear-gradient(90deg,#031726 0%,#031726ed 24%,#031726ce 39%,transparent 62%),
+             linear-gradient(0deg,#031421 0%,#021522ed 10%,#03162570 26%,transparent 48%);
+}
+.wft-home.yesan .yesan-hero-copy {
+  width:var(--wft-width);
+  max-width:none;
+  margin:auto;
+  padding:clamp(48px,7.4svh,94px) 0 clamp(48px,7svh,88px);
+}
+.wft-home.yesan .yesan-hero-copy small {
+  gap:13px;
+  font-size:clamp(12px,.94vw,15px);
+  letter-spacing:.115em;
+  color:var(--aqua);
+}
+.yesan-hero-copy small i {height:.86em;width:1px;background:currentColor;opacity:.65;transform:skew(-15deg)}
+.wft-home.yesan main .yesan-hero-copy h1 {
+  font-size:clamp(46px,5.1vw,84px);
+  line-height:1.15;
+  letter-spacing:-.052em;
+  margin:clamp(20px,2.7svh,32px) 0;
+}
+.wft-home.yesan:lang(en) main .yesan-hero-copy h1 {font-size:clamp(37px,4.1vw,72px);letter-spacing:-.035em}
+.wft-home.yesan main .yesan-hero-copy p {color:#deeaf2;line-height:1.75;max-width:55%;font-weight:400}
+.wft-home.yesan .yesan-hero-actions {margin-top:clamp(28px,4.6svh,46px)}
+.wft-home.yesan main .yesan-hero-actions a.b-button {gap:clamp(18px,2.1vw,34px);font-size:16px!important}
+.wft-home.yesan main .yesan-hero-actions .arr {flex:none;width:23px;height:20px}
+.yesan-tech-hero .yesan-process {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:var(--wft-width);
+  margin:0 auto;
+  padding:clamp(25px,3.5vh,42px) 0 clamp(30px,4.7vh,52px);
+  border-top:1px solid #d2f5ff45;
+}
+.yesan-process ol {
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(24px,4vw,80px);
+  margin:0;
+  padding:0;
+}
+@media (min-width:761px) {
+  /* Reserve the control's height before the shared player initializes. */
+  .yesan-process ol {min-height:50px}
+}
+.yesan-process li {display:flex;align-items:center;position:relative;gap:clamp(14px,1.25vw,22px)}
+.yesan-process li+li::before {
+  content:"";
+  position:absolute;
+  left:clamp(-40px,-2vw,-12px);
+  height:35px;
+  width:1px;
+  background:#dbf4ff36;
+}
+.yesan-process li svg {flex:none;width:clamp(39px,3.2vw,50px);height:auto;color:#d6f7ff}
+.yesan-process svg .accent {stroke:var(--aqua)}
+.yesan-process li small {
+  display:flex;
+  align-items:baseline;
+  color:var(--aqua);
+  font-size:clamp(10px,.79vw,12px);
+  letter-spacing:.09em;
+  line-height:1.35;
+  font-weight:600;
+}
+.yesan-process li b {font-weight:600;margin-right:.65em;font-variant-numeric:tabular-nums}
+.yesan-process li span {display:block;margin-top:6px;font-size:clamp(16px,1.26vw,20px);line-height:1.3;letter-spacing:-.025em;font-weight:500}
+.yesan-process:lang(en) li small {font-size:0}
+.yesan-process:lang(en) li b {font-size:13px;letter-spacing:.08em}
+.yesan-process:lang(en) li span {letter-spacing:0}
+.wft-home.yesan .yesan-process .movie-control:not([hidden]) {
+  position:relative;
+  inset:auto;
+  flex:none;
+  width:50px;
+  height:50px;
+  border-color:#d5ffff70;
+  background:#02111d59;
+}
+.wft-home.yesan .yesan-process .movie-control:is(:hover,:focus-visible) {background:#ffffff22;color:var(--aqua)}
+.yesan-process .movie-progress {
+  position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);
+  color:var(--aqua);transform:rotate(-90deg);
+  stroke-dasharray:1;stroke-dashoffset:var(--remaining,1);
+}
+@media (max-width:1100px) {
+  .wft-home.yesan .yesan-tech-hero {--stage-height:clamp(570px,calc(90svh - var(--wft-header)),690px)}
+  .yesan-tech-hero .yesan-plant {width:91%;right:-4%}
+  .wft-home.yesan .yesan-tech-hero::before {background:linear-gradient(90deg,#031726 0%,#031726e6 34%,#031726c9 48%,transparent 73%),linear-gradient(0deg,#031421 0%,#031421d9 14%,transparent 42%)}
+  .wft-home.yesan .yesan-hero-copy small {font-size:clamp(10px,1.1vw,12px);gap:10px}
+  .wft-home.yesan main .yesan-hero-copy h1 {font-size:clamp(40px,5.05vw,56px)}
+  .wft-home.yesan main .yesan-hero-actions a.b-button {font-size:14px!important;padding:12px 16px;min-height:50px;gap:14px}
+  .yesan-process li {gap:10px}
+  .yesan-process li small {letter-spacing:.045em}
+  .yesan-process li svg {width:35px}
+}
+@media (max-width:760px) {
+  .wft-home.yesan .yesan-tech-hero {
+    min-height:0;
+    --art-width:min(122vw,840px);
+    background:linear-gradient(155deg,#041725 20%,#0b3142 65%,#031421);
+  }
+  .wft-home.yesan .yesan-tech-hero::before {display:none}
+  .wft-home.yesan .yesan-hero-copy {order:-1;padding:clamp(38px,7vw,54px) 0 0}
+  .wft-home.yesan .yesan-hero-copy small {gap:9px;font-size:clamp(9px,2.55vw,12px);letter-spacing:.085em}
+  .wft-home.yesan main .yesan-hero-copy h1 {font-size:clamp(37px,10.45vw,58px);margin:18px 0;line-height:1.2}
+  .wft-home.yesan:lang(en) main .yesan-hero-copy h1 {font-size:clamp(26px,8.1vw,49px)}
+  .wft-home.yesan main .yesan-hero-copy p {max-width:100%;font-size:clamp(13px,3.7vw,17px)}
+  .wft-home.yesan .yesan-hero-actions {margin-top:23px}
+  .wft-home.yesan:lang(en) .yesan-hero-actions {max-width:470px}
+  .yesan-hero-actions span {text-wrap:balance}
+  .wft-home.yesan main .yesan-hero-actions a.b-button {font-size:clamp(12px,3.52vw,15px)!important;gap:5px;min-height:48px;padding:11px clamp(9px,3vw,18px)}
+  .wft-home.yesan main .yesan-hero-actions .arr {width:17px}
+  .yesan-tech-hero .yesan-plant {
+    position:relative;
+    align-self:flex-end;
+    width:var(--art-width);
+    top:auto;
+    right:0;
+    margin:12px 0 calc(var(--art-width) * -.09);
+    mask-image:linear-gradient(180deg,transparent,#000 10%,#000 61%,transparent 91%);
+    mask-composite:add;
+  }
+  .yesan-tech-hero .yesan-process {padding:23px 0 28px}
+  .yesan-process ol {width:100%;gap:0}
+  .yesan-process li {flex-direction:column;text-align:center;gap:8px}
+  .yesan-process li+li::before {left:0;bottom:4px}
+  .yesan-process li svg {width:34px}
+  .yesan-process li small {justify-content:center;font-size:clamp(8px,2.25vw,11px);letter-spacing:.04em}
+  .yesan-process li b {margin-right:.48em}
+  .yesan-process li span {font-size:clamp(12px,3.4vw,16px);margin-top:4px;word-break:keep-all}
+  .wft-home.yesan .yesan-process .movie-control:not([hidden]) {position:absolute;inset:auto 0 calc(100% + 17px) auto;width:44px;height:44px}
+}
+@media (max-width:360px) {
+  .wft-home.yesan .yesan-hero-copy small {gap:6px;letter-spacing:.04em}
+  .wft-home.yesan main .yesan-hero-actions .arr {display:none}
+  .wft-home.yesan main .yesan-hero-actions a.b-button {justify-content:center;text-align:center;padding-inline:6px}
+  .yesan-process li small {letter-spacing:.035em;font-size:9px}
+  .yesan-process:not(:lang(en)) li b {display:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+  /* Blend once during the movie's first 380 ms of still frames. */
+  .yesan-plant .yesan-motion-video.over-still {transition:opacity .32s ease-out}
+  .yesan-hero-copy>* {animation:yesan-enter .65s backwards}
+  .yesan-hero-copy h1 {animation-delay:.08s}
+  .yesan-hero-copy p {animation-delay:.16s}
+  .yesan-hero-copy .yesan-hero-actions {animation-delay:.22s}
+  .yesan-process .movie-progress {transition:stroke-dashoffset .26s linear}
+  @keyframes yesan-enter {from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+}
